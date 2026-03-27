@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="600">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mon Île">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>Mon Île</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 2s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---- Layout widgets libres ---- */
+        .grid {
+            height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 12px;
+        }
+
+        .widget {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 18px;
+            padding: 14px 16px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        /* ---- Tailles fixes des widgets ---- */
+        .w-hero       { width: 520px; animation-delay: 0s; }
+        .w-collecte   { width: 340px; animation-delay: 0.1s; }
+        .w-actus      { width: 320px; animation-delay: 0.15s; }
+        .w-radio      { width: 240px; animation-delay: 0.2s; }
+        .w-memo       { width: 220px; animation-delay: 0.25s; }
+        .w-events     { width: 220px; animation-delay: 0.3s; }
+        .w-quote      { width: 100%;
+                        background: none; border: none; backdrop-filter: none;
+                        padding: 8px 16px; margin-top: auto; }
+
+        /* ---- Widget Hero (Horloge + Météo) ---- */
+
+        .hero-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 3px 12px rgba(255,200,50,0.25));
+        }
+
+        .hero-clock { flex: 1; }
+
+        .hero-greeting {
+            font-size: 0.72rem;
+            font-weight: 300;
+            opacity: 0.4;
+        }
+
+        .hero-time {
+            font-size: 3.2rem;
+            font-weight: 200;
+            letter-spacing: 2px;
+            line-height: 1;
+            margin: 2px 0 3px;
+        }
+
+        .hero-time .sec {
+            font-size: 1rem;
+            opacity: 0.25;
+            vertical-align: super;
+        }
+
+        .hero-date {
+            font-size: 0.78rem;
+            font-weight: 300;
+            opacity: 0.45;
+        }
+
+        .hero-extras {
+            display: flex;
+            gap: 14px;
+            margin-top: 6px;
+            font-size: 0.65rem;
+            opacity: 0.28;
+        }
+
+        .hero-divider {
+            width: 1px;
+            align-self: stretch;
+            background: rgba(255,255,255,0.08);
+            margin: 0 4px;
+        }
+
+        .hero-meteo { text-align: right; }
+
+        .hero-city {
+            font-size: 0.62rem;
+            opacity: 0.3;
+            margin-bottom: 4px;
+        }
+
+        .hero-temp {
+            font-size: 2.4rem;
+            font-weight: 200;
+            line-height: 1;
+        }
+
+        .hero-desc {
+            font-size: 0.72rem;
+            opacity: 0.5;
+            text-transform: capitalize;
+            margin-top: 1px;
+        }
+
+        .hero-temp-range {
+            font-size: 0.65rem;
+            opacity: 0.3;
+            margin-top: 1px;
+        }
+
+        .hero-details {
+            display: flex;
+            gap: 16px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .hero-detail {
+            font-size: 0.7rem;
+            opacity: 0.45;
+        }
+
+        .hero-detail span {
+            display: block;
+            font-size: 0.5rem;
+            opacity: 0.5;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1px;
+        }
+
+        .hero-season {
+            display: inline-block;
+            align-self: flex-end;
+            border-radius: 16px;
+            padding: 3px 10px;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 2px;
+        }
+
+        .hero-season.ete { background: rgba(255,160,0,0.2); border: 1px solid rgba(255,160,0,0.3); color: #ffcc66; }
+        .hero-season.automne { background: rgba(180,100,30,0.2); border: 1px solid rgba(180,100,30,0.3); color: #d4a054; }
+        .hero-season.hiver { background: rgba(100,160,255,0.2); border: 1px solid rgba(100,160,255,0.3); color: #8ec4ff; }
+        .hero-season.printemps { background: rgba(100,200,100,0.2); border: 1px solid rgba(100,200,100,0.3); color: #88dd88; }
+
+        /* ---- Prévisions (dans le hero) ---- */
+        .hero-forecast-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .fc-day { text-align: center; }
+
+        .fc-name {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.4;
+            margin-bottom: 3px;
+        }
+
+        .fc-icon { font-size: 1.3rem; }
+
+        .fc-temps {
+            font-size: 0.7rem;
+            margin-top: 2px;
+        }
+
+        .fc-temps .hi { opacity: 0.7; }
+        .fc-temps .lo { opacity: 0.35; }
+
+        /* ---- Widget Collecte ---- */
+        .w-collecte { display: flex; flex-direction: column; }
+
+        .w-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.3;
+            margin-bottom: 8px;
+        }
+
+        .col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .col-card {
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        /* Contour défilant pour les collectes de demain */
+        .col-card.tomorrow {
+            border: none;
+            overflow: hidden;
+        }
+
+        .col-card.tomorrow::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px;
+            right: -2px; bottom: -2px;
+            border-radius: 14px;
+            background: conic-gradient(
+                from var(--angle, 0deg),
+                transparent 0%,
+                rgba(255,255,255,0.8) 10%,
+                transparent 20%,
+                transparent 50%,
+                rgba(255,255,255,0.8) 60%,
+                transparent 70%
+            );
+            animation: spinBorder 3s linear infinite;
+            z-index: 0;
+        }
+
+        .col-card.tomorrow::after {
+            content: '';
+            position: absolute;
+            top: 2px; left: 2px;
+            right: 2px; bottom: 2px;
+            border-radius: 10px;
+            background: inherit;
+            z-index: 1;
+        }
+
+        .col-card.tomorrow > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes spinBorder {
+            from { --angle: 0deg; }
+            to { --angle: 360deg; }
+        }
+
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        .col-card-icon { font-size: 1.2rem; }
+
+        .col-card-type {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .col-card-when {
+            font-size: 0.62rem;
+            opacity: 0.7;
+            margin-top: 1px;
+        }
+
+        /* Couleurs par type */
+        .col-card.om  { background: linear-gradient(135deg, #1a3a5c, #1e4d7a); border: 1px solid rgba(50,130,200,0.3); }
+        .col-card.cs  { background: linear-gradient(135deg, #5a4a00, #8a7a10); border: 1px solid rgba(220,200,30,0.3); }
+        .col-card.dv  { background: linear-gradient(135deg, #1a4a2a, #1e6a35); border: 1px solid rgba(50,180,80,0.3); }
+        .col-card.en  { background: linear-gradient(135deg, #5a2a1a, #7a3a20); border: 1px solid rgba(200,100,50,0.3); }
+        .col-card.none { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); }
+
+        /* Vigilance intégrée en bas de collecte */
+        .col-vigilance {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+        }
+
+        .col-vig-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .col-vig-dot.vert { background: #00b400; }
+        .col-vig-dot.jaune { background: #ffc800; }
+
+        .col-vig-text { opacity: 0.45; }
+
+        .col-vig-link {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+            margin-left: auto;
+        }
+
+        .col-vig-link:hover { color: rgba(255,255,255,0.6); }
+
+        /* ---- Widget Actus ---- */
+        .w-actus { display: flex; flex-direction: column; }
+
+        .news-filters {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+
+        .news-filter {
+            padding: 4px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: transparent;
+            color: rgba(255,255,255,0.35);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.62rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .news-filter.active {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .news-filter:hover:not(.active) {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .carousel { flex: 1; overflow: hidden; position: relative; }
+        .carousel-track { display: flex; transition: transform 0.5s ease; height: 100%; }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .news-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: rgba(255,255,255,0.04);
+            display: block;
+        }
+
+        .news-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 14px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+        }
+
+        .news-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.55rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .news-badge.reunion { background: rgba(0,150,255,0.4); }
+        .news-badge.france { background: rgba(200,50,50,0.4); }
+
+        .news-title {
+            font-size: 0.8rem;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-title a { color: #fff; text-decoration: none; }
+        .news-title a:hover { opacity: 0.8; }
+
+        .news-date {
+            font-size: 0.6rem;
+            opacity: 0.5;
+            margin-top: 3px;
+        }
+
+        .carousel-bottom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        .carousel-progress {
+            flex: 1;
+            height: 2px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .carousel-progress-bar {
+            height: 100%;
+            background: rgba(255,255,255,0.4);
+            border-radius: 2px;
+            width: 0%;
+            animation: progressFill 6s linear infinite;
+        }
+
+        @keyframes progressFill {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .c-btn {
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: transparent;
+            color: #fff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .c-btn:hover { background: rgba(255,255,255,0.08); }
+
+        /* ---- Widget Radio ---- */
+        .w-radio {
+            width: 260px;
+            text-align: center;
+            transition: background 0.8s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .w-radio > * { position: relative; z-index: 1; }
+
+        .w-radio.radio-freedom {
+            background: linear-gradient(135deg, rgba(108,62,193,0.4), rgba(60,20,120,0.3), rgba(255,255,255,0.06));
+            border-color: rgba(108,62,193,0.3);
+            box-shadow: 0 4px 30px rgba(108,62,193,0.2);
+        }
+        .w-radio.radio-exofm {
+            background: linear-gradient(135deg, rgba(230,126,34,0.4), rgba(140,60,10,0.3), rgba(255,255,255,0.06));
+            border-color: rgba(230,126,34,0.3);
+            box-shadow: 0 4px 30px rgba(230,126,34,0.2);
+        }
+        .w-radio.radio-hitfm {
+            background: linear-gradient(135deg, rgba(231,76,60,0.4), rgba(140,20,20,0.3), rgba(255,255,255,0.06));
+            border-color: rgba(231,76,60,0.3);
+            box-shadow: 0 4px 30px rgba(231,76,60,0.2);
+        }
+
+        .radio-disc-wrap {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 8px auto 12px;
+        }
+
+        .radio-disc {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #1a1a2e, #2a2a4e, #1a1a2e, #2a2a4e, #1a1a2e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .radio-disc.spinning {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .radio-disc-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #111;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.1);
+            z-index: 1;
+        }
+
+        .radio-disc-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .radio-disc-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .radio-now {
+            font-size: 0.8rem;
+            font-weight: 400;
+            margin-bottom: 2px;
+        }
+
+        .radio-status {
+            font-size: 0.6rem;
+            opacity: 0.35;
+            margin-bottom: 10px;
+        }
+
+        .radio-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .radio-ctrl-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .radio-ctrl-btn:hover { background: rgba(255,255,255,0.12); }
+
+        .radio-ctrl-btn.play-btn {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .radio-volume {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            padding: 0 8px;
+        }
+
+        .vol-icon { font-size: 0.7rem; opacity: 0.4; }
+
+        .vol-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255,255,255,0.1);
+            outline: none;
+        }
+
+        .vol-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 0 6px rgba(0,0,0,0.3);
+        }
+
+        .radio-stations-bar {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .radio-st {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+            color: rgba(255,255,255,0.4);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-st.active {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .radio-st:hover:not(.active) {
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ---- Widget Mémo ---- */
+        .w-memo { position: relative; }
+
+        .memo-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .memo-add-btn {
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .memo-add-btn:hover {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+        }
+
+        .memo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .memo-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.72rem;
+            line-height: 1.4;
+            opacity: 0.7;
+        }
+
+        .memo-item.done {
+            opacity: 0.3;
+            text-decoration: line-through;
+        }
+
+        .memo-check {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 1px;
+            transition: all 0.2s;
+        }
+
+        .memo-check.checked {
+            background: rgba(100,200,100,0.4);
+            border-color: rgba(100,200,100,0.5);
+        }
+
+        .memo-text { flex: 1; }
+
+        .memo-delete {
+            opacity: 0;
+            cursor: pointer;
+            color: rgba(255,100,100,0.7);
+            font-size: 0.6rem;
+            transition: opacity 0.2s;
+            flex-shrink: 0;
+        }
+
+        .memo-item:hover .memo-delete { opacity: 1; }
+
+        .memo-empty {
+            font-size: 0.68rem;
+            opacity: 0.2;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        /* ---- Widget Événements ---- */
+        .w-events { position: relative; }
+
+        .event-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .event-settings-btn {
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .event-settings-btn:hover {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .event-list { display: flex; flex-direction: column; gap: 6px; }
+
+        .event-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .event-item:last-child { border-bottom: none; }
+
+        .event-date-box {
+            width: 36px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .event-date-day {
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .event-date-month {
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            opacity: 0.5;
+            letter-spacing: 1px;
+        }
+
+        .event-name {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        .event-in {
+            font-size: 0.6rem;
+            opacity: 0.35;
+        }
+
+        .event-delete {
+            margin-left: auto;
+            font-size: 0.6rem;
+            opacity: 0;
+            cursor: pointer;
+            color: rgba(255,100,100,0.7);
+            transition: opacity 0.2s;
+        }
+
+        .event-item:hover .event-delete { opacity: 1; }
+
+        /* ---- Popup Événement ---- */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-overlay.open { display: flex; }
+
+        .popup {
+            background: #1a1a2e;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 24px 28px;
+            width: 300px;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .popup-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .popup-field {
+            margin-bottom: 12px;
+        }
+
+        .popup-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.4;
+            margin-bottom: 4px;
+        }
+
+        .popup-input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .popup-input:focus { border-color: rgba(255,255,255,0.25); }
+
+        .popup-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .popup-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 10px;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .popup-btn.cancel {
+            background: rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .popup-btn.confirm {
+            background: rgba(100,180,255,0.2);
+            color: #8ec4ff;
+            border: 1px solid rgba(100,180,255,0.3);
+        }
+
+        .popup-btn:hover { opacity: 0.8; }
+
+        .emoji-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .emoji-opt {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background: rgba(255,255,255,0.04);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .emoji-opt:hover { background: rgba(255,255,255,0.1); }
+        .emoji-opt.selected { border-color: rgba(100,180,255,0.5); background: rgba(100,180,255,0.15); }
+
+        /* ---- Citation ---- */
+        .quote { font-style: italic; font-size: 0.75rem; opacity: 0.3; font-weight: 300; text-align: center; }
+        .quote-author { font-size: 0.65rem; opacity: 0.18; text-align: center; margin-top: 1px; }
+
+        .loading { opacity: 0.25; font-size: 0.8rem; }
+
+        /* ---- Bouton Install PWA ---- */
+        .pwa-install-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(100,180,255,0.3);
+            background: rgba(100,180,255,0.15);
+            backdrop-filter: blur(12px);
+            color: #8ec4ff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 50;
+            animation: fadeUp 0.5s ease;
+            transition: all 0.3s;
+        }
+
+        .pwa-install-btn:hover {
+            background: rgba(100,180,255,0.25);
+            box-shadow: 0 4px 20px rgba(100,180,255,0.2);
+        }
+
+        /* ---- Responsive portrait ---- */
+        @media (max-width: 900px) {
+            body { overflow: auto; height: auto; }
+            .grid { height: auto; padding: 14px; }
+            .w-hero { width: 100%; }
+            .w-collecte { width: calc(50% - 6px); }
+            .w-actus { width: calc(50% - 6px); }
+            .hero-time { font-size: 2.4rem; }
+            .hero-temp { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 500px) {
+            body { overflow: auto; height: auto; }
+            .grid { height: auto; padding: 12px; }
+            .w-hero, .w-collecte, .w-actus, .w-radio, .w-memo, .w-events { width: 100%; }
+            .hero-row { flex-wrap: wrap; gap: 12px; }
+            .hero-divider { display: none; }
+            .hero-meteo { text-align: left; }
+            .hero-time { font-size: 2.8rem; }
+            .hero-temp { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid">
+
+        <!-- HORLOGE + MÉTÉO -->
+        <div class="widget w-hero">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+                <div class="hero-season" id="season-badge"></div>
+            </div>
+            <div class="hero-row">
+                <div class="hero-icon" id="hero-icon">--</div>
+                <div class="hero-clock">
+                    <div class="hero-greeting" id="greeting"></div>
+                    <div class="hero-time" id="time"></div>
+                    <div class="hero-date" id="date"></div>
+                    <div class="hero-extras" id="extras"></div>
+                </div>
+                <div class="hero-divider"></div>
+                <div class="hero-meteo" id="weather">
+                    <span class="loading">Chargement...</span>
+                </div>
+            </div>
+            <div class="hero-details" id="hero-details"></div>
+            <div class="hero-forecast-row" id="forecast"></div>
+        </div>
+
+        <!-- COLLECTE + VIGILANCE -->
+        <div class="widget w-collecte">
+            <div class="w-label">Collecte des déchets</div>
+            <div id="collecte"></div>
+            <div class="col-vigilance" id="vigilance"></div>
+        </div>
+
+        <!-- ACTUALITÉS -->
+        <div class="widget w-actus">
+            <div class="w-label" style="margin-bottom:6px;">Actualités</div>
+            <div class="news-filters">
+                <button class="news-filter active" onclick="filterNews('all',this)">Tout</button>
+                <button class="news-filter" onclick="filterNews('reunion',this)">Réunion</button>
+                <button class="news-filter" onclick="filterNews('france',this)">France</button>
+            </div>
+            <div class="carousel">
+                <div class="carousel-track" id="carousel-track">
+                    <div class="carousel-slide"><span class="loading">Chargement...</span></div>
+                </div>
+            </div>
+            <div class="carousel-bottom">
+                <button class="c-btn" onclick="prevSlide()">&#8249;</button>
+                <div class="carousel-progress"><div class="carousel-progress-bar" id="progress-bar"></div></div>
+                <button class="c-btn" onclick="nextSlide()">&#8250;</button>
+            </div>
+        </div>
+
+        <!-- RADIO -->
+        <div class="widget w-radio">
+            <div class="w-label">Radio</div>
+            <div class="radio-disc-wrap">
+                <div class="radio-disc" id="radio-disc">
+                    <div class="radio-disc-logo" id="radio-logo"><img src="radio-logos/freedom.png" alt="Free Dom"></div>
+                </div>
+                <div class="radio-disc-ring"></div>
+            </div>
+            <div class="radio-now" id="radio-name">Aucune radio</div>
+            <div class="radio-status" id="radio-status">Sélectionner une station</div>
+            <div class="radio-controls">
+                <button class="radio-ctrl-btn" onclick="prevStation()">⏮</button>
+                <button class="radio-ctrl-btn play-btn" id="radio-play-btn" onclick="toggleRadio()">▶</button>
+                <button class="radio-ctrl-btn" onclick="nextStation()">⏭</button>
+            </div>
+            <div class="radio-volume">
+                <span class="vol-icon">🔈</span>
+                <input type="range" class="vol-slider" id="vol-slider" min="0" max="100" value="70" oninput="setVolume(this.value)">
+                <span class="vol-icon">🔊</span>
+            </div>
+            <div class="radio-stations-bar">
+                <button class="radio-st active" onclick="selectStation(0,this)">Free Dom</button>
+                <button class="radio-st" onclick="selectStation(1,this)">Exo FM</button>
+                <button class="radio-st" onclick="selectStation(2,this)">Hit FM</button>
+            </div>
+        </div>
+
+        <!-- MÉMO -->
+        <div class="widget w-memo">
+            <div class="memo-header">
+                <div class="w-label" style="margin-bottom:0;">Mémo</div>
+                <button class="memo-add-btn" onclick="openMemoPopup()">+</button>
+            </div>
+            <div class="memo-list" id="memo-list"></div>
+        </div>
+
+        <!-- POPUP AJOUT MÉMO -->
+        <div class="popup-overlay" id="memo-popup">
+            <div class="popup">
+                <div class="popup-title">Nouveau mémo</div>
+                <div class="popup-field">
+                    <div class="popup-label">Note</div>
+                    <input class="popup-input" type="text" id="memo-input" placeholder="Ex: Acheter du pain">
+                </div>
+                <div class="popup-actions">
+                    <button class="popup-btn cancel" onclick="closeMemoPopup()">Annuler</button>
+                    <button class="popup-btn confirm" onclick="addMemo()">Ajouter</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉVÉNEMENTS -->
+        <div class="widget w-events">
+            <div class="event-header">
+                <div class="w-label" style="margin-bottom:0;">Événements</div>
+                <button class="event-settings-btn" onclick="openEventPopup()">⚙</button>
+            </div>
+            <div class="event-list" id="events"></div>
+        </div>
+
+        <!-- POPUP AJOUT ÉVÉNEMENT -->
+        <div class="popup-overlay" id="event-popup">
+            <div class="popup">
+                <div class="popup-title">Nouvel événement</div>
+                <div class="popup-field">
+                    <div class="popup-label">Icône</div>
+                    <div class="emoji-picker" id="emoji-picker"></div>
+                </div>
+                <div class="popup-field">
+                    <div class="popup-label">Nom</div>
+                    <input class="popup-input" type="text" id="evt-name" placeholder="Ex: Anniv. Maman">
+                </div>
+                <div class="popup-field">
+                    <div class="popup-label">Date</div>
+                    <input class="popup-input" type="date" id="evt-date">
+                </div>
+                <div class="popup-actions">
+                    <button class="popup-btn cancel" onclick="closeEventPopup()">Annuler</button>
+                    <button class="popup-btn confirm" onclick="addEvent()">Ajouter</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- CITATION -->
+        <div class="w-quote" id="quote"></div>
+
+        <!-- BOUTON INSTALL PWA -->
+        <button class="pwa-install-btn" id="pwa-install" style="display:none;" onclick="installPWA()">
+            Installer l'app
+        </button>
+    </div>
+
+    <script>
+        // ============ SAISON ============
+        function getSeason(d) {
+            const m=d.getMonth()+1,dy=d.getDate();
+            if((m===3&&dy>=20)||(m>3&&m<6)||(m===6&&dy<21)) return 'Automne 🍂';
+            if((m===6&&dy>=21)||(m>6&&m<9)||(m===9&&dy<22)) return 'Hiver ❄️';
+            if((m===9&&dy>=22)||(m>9&&m<12)||(m===12&&dy<21)) return 'Printemps 🌸';
+            return 'Été ☀️';
+        }
+
+        // ============ HORLOGE ============
+        function updateClock() {
+            const now=new Date();
+            const h=String(now.getHours()).padStart(2,'0');
+            const m=String(now.getMinutes()).padStart(2,'0');
+            const s=String(now.getSeconds()).padStart(2,'0');
+            document.getElementById('time').innerHTML=`${h}:${m}<span class="sec">${s}</span>`;
+            const opts={weekday:'long',year:'numeric',month:'long',day:'numeric'};
+            const ds=now.toLocaleDateString('fr-FR',opts);
+            document.getElementById('date').textContent=ds.charAt(0).toUpperCase()+ds.slice(1);
+            const hr=now.getHours();
+            let g='Bonsoir';
+            if(hr>=5&&hr<12) g='Bonjour'; else if(hr>=12&&hr<18) g='Bon après-midi';
+            document.getElementById('greeting').textContent=g;
+        }
+        updateClock(); setInterval(updateClock,1000);
+
+        // ============ FOND DYNAMIQUE ============
+        function updateBackground() {
+            const h = new Date().getHours();
+            let bg;
+
+            if (h >= 5 && h < 7) {
+                // Lever de soleil
+                bg = 'linear-gradient(135deg, #0d1b2a, #1b2838, #2c1810, #6b3a2a, #d4764e)';
+            } else if (h >= 7 && h < 10) {
+                // Matin
+                bg = 'linear-gradient(135deg, #1a2a4a, #2a4a6a, #4a7a9a, #6aaac4)';
+            } else if (h >= 10 && h < 16) {
+                // Journée
+                bg = 'linear-gradient(135deg, #0f2847, #1a4a7a, #2668a8, #1a4a7a)';
+            } else if (h >= 16 && h < 18) {
+                // Après-midi
+                bg = 'linear-gradient(135deg, #1a3355, #2a4a6a, #5a4a3a, #8a6a40)';
+            } else if (h >= 18 && h < 20) {
+                // Coucher de soleil
+                bg = 'linear-gradient(135deg, #1a1030, #2a1a3a, #5a2a2a, #a84a20, #d4764e)';
+            } else {
+                // Nuit
+                bg = 'linear-gradient(135deg, #050510, #0a0a1a, #10082a, #0a0a1a)';
+            }
+
+            document.body.style.background = bg;
+        }
+
+        updateBackground();
+        setInterval(updateBackground, 60000);
+
+        // Extras
+        (function(){
+            const now=new Date();
+            const start=new Date(now.getFullYear(),0,0);
+            const dayOfYear=Math.floor((now-start)/86400000);
+            const total=(now.getFullYear()%4===0)?366:365;
+            const d2=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+            d2.setUTCDate(d2.getUTCDate()+4-(d2.getUTCDay()||7));
+            const week=Math.ceil(((d2-new Date(Date.UTC(d2.getUTCFullYear(),0,1)))/86400000+1)/7);
+            const holidays=[{d:new Date(now.getFullYear(),4,1),n:"Fête du Travail"},{d:new Date(now.getFullYear(),4,8),n:"Victoire 1945"},{d:new Date(now.getFullYear(),6,14),n:"Fête Nationale"},{d:new Date(now.getFullYear(),7,15),n:"Assomption"},{d:new Date(now.getFullYear(),10,1),n:"Toussaint"},{d:new Date(now.getFullYear(),10,11),n:"Armistice"},{d:new Date(now.getFullYear(),11,25),n:"Noël"},{d:new Date(now.getFullYear()+1,0,1),n:"Jour de l'An"}];
+            let nh='';
+            for(const h of holidays){if(h.d>now){nh=`${h.n} dans ${Math.ceil((h.d-now)/86400000)}j`;break;}}
+            document.getElementById('extras').innerHTML=`<span>S${week}</span><span>J${dayOfYear}/${total}</span><span>${nh}</span>`;
+        })();
+
+        (function(){
+            const s=getSeason(new Date());
+            const el=document.getElementById('season-badge');
+            el.textContent=s;
+            if(s.includes('Été')) el.classList.add('ete');
+            else if(s.includes('Automne')) el.classList.add('automne');
+            else if(s.includes('Hiver')) el.classList.add('hiver');
+            else if(s.includes('Printemps')) el.classList.add('printemps');
+        })();
+
+        // ============ MÉTÉO (Open-Meteo) ============
+        function getWMOIcon(c){
+            if([0,1].includes(c))return'☀️';if(c===2)return'⛅';if(c===3)return'☁️';
+            if([45,48].includes(c))return'🌫️';
+            if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(c))return'🌧️';
+            if([71,73,75,77,85,86].includes(c))return'🌨️';
+            if([95,96,99].includes(c))return'⛈️';return'🌤️';
+        }
+        function getWMODesc(c){
+            const m={0:'Ciel dégagé',1:'Principalement dégagé',2:'Partiellement nuageux',3:'Couvert',45:'Brouillard',48:'Brouillard givrant',51:'Bruine légère',53:'Bruine',55:'Bruine dense',61:'Pluie légère',63:'Pluie modérée',65:'Pluie forte',80:'Averses légères',81:'Averses',82:'Averses violentes',95:'Orage',96:'Orage grêle',99:'Orage violent'};
+            return m[c]||'Variable';
+        }
+
+        async function loadWeather(){
+            try{
+                const url='https://api.open-meteo.com/v1/forecast?latitude=-21.07&longitude=55.22&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Indian/Reunion&forecast_days=4';
+                const res=await fetch(url);
+                const d=await res.json();
+                const c=d.current, daily=d.daily;
+                const dn=['DIM','LUN','MAR','MER','JEU','VEN','SAM'];
+                const sunrise=daily.sunrise[0].split('T')[1];
+                const sunset=daily.sunset[0].split('T')[1];
+
+                // Hero icon
+                document.getElementById('hero-icon').textContent=getWMOIcon(c.weather_code);
+
+                // Météo côté droit
+                document.getElementById('weather').innerHTML=`
+                    <div class="hero-city">Saint-Gilles-les-Bains</div>
+                    <div class="hero-temp">${Math.round(c.temperature_2m)}°C</div>
+                    <div class="hero-desc">${getWMODesc(c.weather_code)}</div>
+                    <div class="hero-temp-range">${Math.round(daily.temperature_2m_min[0])}° / ${Math.round(daily.temperature_2m_max[0])}°</div>
+                `;
+
+                // Détails en bas
+                document.getElementById('hero-details').innerHTML=`
+                    <div class="hero-detail"><span>Ressenti</span>${Math.round(c.apparent_temperature)}°</div>
+                    <div class="hero-detail"><span>Humidité</span>${c.relative_humidity_2m}%</div>
+                    <div class="hero-detail"><span>Vent</span>${Math.round(c.wind_speed_10m)} km/h</div>
+                    <div class="hero-detail"><span>UV</span>${c.uv_index}</div>
+                    <div class="hero-detail"><span>Lever</span>☀️ ${sunrise}</div>
+                    <div class="hero-detail"><span>Coucher</span>🌙 ${sunset}</div>
+                `;
+
+                // Widget prévisions
+                let fhtml='';
+                for(let i=1;i<daily.time.length;i++){
+                    const dt=new Date(daily.time[i]);
+                    fhtml+=`<div class="fc-day"><div class="fc-name">${dn[dt.getDay()]}</div><div class="fc-icon">${getWMOIcon(daily.weather_code[i])}</div><div class="fc-temps"><span class="hi">${Math.round(daily.temperature_2m_max[i])}°</span> <span class="lo">${Math.round(daily.temperature_2m_min[i])}°</span></div></div>`;
+                }
+                document.getElementById('forecast').innerHTML=fhtml;
+            }catch(e){
+                document.getElementById('weather').innerHTML='<span class="loading">Météo indisponible</span>';
+            }
+        }
+        loadWeather();
+
+        // ============ VIGILANCE ============
+        (function(){
+            const m=new Date().getMonth()+1;
+            const cyc=m>=11||m<=4;
+            document.getElementById('vigilance').innerHTML=`
+                <div class="col-vig-dot ${cyc?'jaune':'vert'}"></div>
+                <span class="col-vig-text">${cyc?'Saison cyclonique':'Hors cyclone'}</span>
+                <a class="col-vig-link" href="https://vigilance.meteofrance.fr/fr/la-reunion" target="_blank">Vigilance →</a>
+            `;
+        })();
+
+        // ============ COLLECTE TCO 2026 ============
+        (function(){
+            const schedule={
+                OM:["2026-01-03","2026-01-06","2026-01-09","2026-01-13","2026-01-16","2026-01-20","2026-01-23","2026-01-27","2026-01-30","2026-02-03","2026-02-06","2026-02-10","2026-02-13","2026-02-17","2026-02-20","2026-02-24","2026-02-27","2026-03-03","2026-03-06","2026-03-10","2026-03-13","2026-03-17","2026-03-20","2026-03-24","2026-03-27","2026-03-31","2026-04-03","2026-04-07","2026-04-10","2026-04-14","2026-04-17","2026-04-21","2026-04-24","2026-04-28","2026-05-02","2026-05-05","2026-05-09","2026-05-12","2026-05-16","2026-05-19","2026-05-22","2026-05-26","2026-05-29","2026-06-02","2026-06-05","2026-06-09","2026-06-12","2026-06-16","2026-06-19","2026-06-23","2026-06-26","2026-06-30","2026-07-03","2026-07-07","2026-07-10","2026-07-14","2026-07-17","2026-07-21","2026-07-24","2026-07-28","2026-07-31","2026-08-04","2026-08-07","2026-08-11","2026-08-14","2026-08-18","2026-08-21","2026-08-25","2026-08-28","2026-09-01","2026-09-04","2026-09-08","2026-09-11","2026-09-15","2026-09-18","2026-09-22","2026-09-25","2026-09-29","2026-10-02","2026-10-06","2026-10-09","2026-10-13","2026-10-16","2026-10-20","2026-10-23","2026-10-27","2026-10-30","2026-11-03","2026-11-06","2026-11-10","2026-11-13","2026-11-17","2026-11-20","2026-11-24","2026-11-27","2026-12-01","2026-12-04","2026-12-08","2026-12-11","2026-12-15","2026-12-18","2026-12-22","2026-12-29"],
+                CS:["2026-01-14","2026-01-28","2026-02-11","2026-02-25","2026-03-11","2026-03-25","2026-04-08","2026-04-22","2026-05-06","2026-05-20","2026-06-03","2026-06-17","2026-07-01","2026-07-15","2026-07-29","2026-08-12","2026-08-26","2026-09-09","2026-09-23","2026-10-07","2026-10-21","2026-11-04","2026-11-18","2026-12-02","2026-12-16","2026-12-30"],
+                DV:["2026-01-03","2026-01-16","2026-02-06","2026-02-20","2026-03-06","2026-03-20","2026-04-03","2026-04-17","2026-05-29","2026-06-23","2026-07-22","2026-08-26","2026-09-23","2026-10-23","2026-11-25","2026-12-04","2026-12-18"],
+                EN:["2026-01-08","2026-02-05","2026-03-05","2026-04-02","2026-05-07","2026-06-04","2026-07-02","2026-08-06","2026-09-03","2026-10-01","2026-11-05","2026-12-03"]
+            };
+            const types={
+                OM:{l:'Ordures Ménagères',i:'🗑️',css:'om'},
+                CS:{l:'Poubelle Jaune',i:'♻️',css:'cs'},
+                DV:{l:'Déchets Végétaux',i:'🌿',css:'dv'},
+                EN:{l:'Encombrants',i:'📦',css:'en'}
+            };
+            const now=new Date();
+
+            // Pour chaque type, trouver la prochaine date
+            function getNext(typeKey) {
+                const dates = schedule[typeKey];
+                for (let o = 1; o <= 60; o++) {
+                    const f = new Date(now); f.setDate(f.getDate()+o);
+                    const fs = f.toISOString().slice(0,10);
+                    if (dates.includes(fs)) {
+                        if (o === 1) return 'Demain';
+                        if (o === 2) return 'Après-demain';
+                        return `Dans ${o} jours`;
+                    }
+                }
+                return '';
+            }
+
+            // Check si collecte demain (pour highlight)
+            const tom=new Date(now);tom.setDate(tom.getDate()+1);
+            const tomStr=tom.toISOString().slice(0,10);
+
+            let html='<div class="col-grid">';
+            for (const [key, info] of Object.entries(types)) {
+                const next = getNext(key);
+                const isTomorrow = schedule[key].includes(tomStr);
+                html += `
+                    <div class="col-card ${info.css}${isTomorrow ? ' tomorrow' : ''}">
+                        <div class="col-card-icon">${info.i}</div>
+                        <div>
+                            <div class="col-card-type">${info.l}</div>
+                            <div class="col-card-when">${isTomorrow ? '⚡ Demain — sortir ce soir !' : next}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            html+='</div>';
+            document.getElementById('collecte').innerHTML=html;
+        })();
+
+        // ============ CITATION ============
+        (function(){
+            const quotes=[
+                {t:"La vie, c'est comme une bicyclette, il faut avancer pour ne pas perdre l'équilibre.",a:"Albert Einstein"},
+                {t:"Le succès, c'est d'aller d'échec en échec sans perdre son enthousiasme.",a:"Winston Churchill"},
+                {t:"La seule façon de faire du bon travail est d'aimer ce que vous faites.",a:"Steve Jobs"},
+                {t:"Il n'y a qu'une façon d'échouer, c'est d'abandonner avant d'avoir réussi.",a:"Georges Clemenceau"},
+                {t:"Soyez le changement que vous voulez voir dans le monde.",a:"Gandhi"},
+                {t:"La créativité, c'est l'intelligence qui s'amuse.",a:"Albert Einstein"},
+                {t:"Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.",a:"Sénèque"},
+                {t:"L'imagination est plus importante que le savoir.",a:"Albert Einstein"},
+                {t:"Un voyage de mille lieues commence toujours par un premier pas.",a:"Lao Tseu"},
+                {t:"Le meilleur moment pour planter un arbre était il y a 20 ans. Le deuxième meilleur moment est maintenant.",a:"Proverbe chinois"},
+            ];
+            const d=new Date();
+            const q=quotes[(d.getFullYear()*366+d.getMonth()*31+d.getDate())%quotes.length];
+            document.getElementById('quote').innerHTML=`<div class="quote">"${q.t}"</div><div class="quote-author">— ${q.a}</div>`;
+        })();
+
+        // ============ ACTUALITÉS ============
+        let currentSlide=0, totalSlides=0, autoSlideTimer=null;
+        let allNewsData = [];
+
+        async function loadNews() {
+            const feeds = [
+                {url:'https://news.google.com/rss/search?q=La+R%C3%A9union&hl=fr&gl=FR&ceid=FR:fr', source:'La Réunion', cat:'reunion'},
+                {url:'https://www.francetvinfo.fr/titres.rss', source:'France', cat:'france'},
+            ];
+            let all = [];
+            for (const feed of feeds) {
+                try {
+                    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.status === 'ok' && data.items) {
+                            data.items.forEach(item => all.push({
+                                title: item.title, link: item.link,
+                                date: new Date(item.pubDate),
+                                source: feed.source, cat: feed.cat,
+                                image: item.enclosure?.link || item.thumbnail || ''
+                            }));
+                        }
+                    }
+                } catch(e) {}
+            }
+            const reunion = all.filter(a => a.cat === 'reunion').sort((a,b) => b.date - a.date);
+            const france = all.filter(a => a.cat === 'france').sort((a,b) => b.date - a.date);
+            allNewsData = [...reunion.slice(0,3), ...france.slice(0,2)];
+            renderNews(allNewsData);
+        }
+
+        function renderNews(articles) {
+            if (!articles.length) {
+                document.getElementById('carousel-track').innerHTML = '<div class="carousel-slide" style="display:flex;align-items:center;justify-content:center;"><span class="loading">Actualités indisponibles</span></div>';
+                return;
+            }
+
+            document.getElementById('carousel-track').innerHTML = articles.map(a => {
+                const dateObj = a.date;
+                const timeStr = `Aujourd'hui ${String(dateObj.getHours()).padStart(2,'0')}h${String(dateObj.getMinutes()).padStart(2,'0')}`;
+                const isToday = new Date().toDateString() === dateObj.toDateString();
+                const dateLabel = isToday ? timeStr : getTimeAgo(dateObj);
+                // Photos locales de La Réunion
+                const reunionPhotos = [
+                    'La%20r%C3%A9union%20/reunion-piton-fournaise.jpg',
+                    'La%20r%C3%A9union%20/cirque.jpg',
+                    'La%20r%C3%A9union%20/ile-de-la-reunion-031-1200x887.jpg',
+                    'La%20r%C3%A9union%20/ile-de-la-reunion-partez-a-la-decouverte-de-ce-petit-joyau-en-plein-c-ur-de-l-ocean-indien-tourisme-voyage-1693762329962_1280.jpeg',
+                    'La%20r%C3%A9union%20/Saint-pierre%20.avif',
+                ];
+                const francePhotos = [
+                    'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&h=300&fit=crop',
+                    'https://images.unsplash.com/photo-1549144511-f099e773c147?w=600&h=300&fit=crop',
+                ];
+                const photos = a.cat === 'reunion' ? reunionPhotos : francePhotos;
+                const idx = allNewsData.indexOf(a) % photos.length;
+                const img = a.image || photos[idx];
+                const badgeClass = a.cat === 'reunion' ? 'reunion' : 'france';
+
+                return `<div class="carousel-slide">
+                    <img class="news-thumb" src="${img}" alt="" onerror="this.style.background='linear-gradient(135deg,#1a1040,#0d1f3c)'">
+                    <div class="news-overlay">
+                        <div class="news-badge ${badgeClass}">${a.source}</div>
+                        <div class="news-title"><a href="${a.link}" target="_blank">${a.title}</a></div>
+                        <div class="news-date">${dateLabel}</div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            totalSlides = articles.length;
+            currentSlide = 0;
+            goToSlide(0);
+            resetAutoSlide();
+        }
+
+        function filterNews(cat, btn) {
+            document.querySelectorAll('.news-filter').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (cat === 'all') renderNews(allNewsData);
+            else renderNews(allNewsData.filter(a => a.cat === cat));
+        }
+
+        function getTimeAgo(date) {
+            const d = Math.floor((new Date() - date) / 60000);
+            if (d < 1) return "À l'instant";
+            if (d < 60) return `Il y a ${d}min`;
+            const h = Math.floor(d / 60);
+            if (h < 24) return `Il y a ${h}h`;
+            return `Il y a ${Math.floor(h/24)}j`;
+        }
+
+        function goToSlide(i) {
+            if (totalSlides === 0) return;
+            currentSlide = ((i % totalSlides) + totalSlides) % totalSlides;
+            document.getElementById('carousel-track').style.transform = `translateX(-${currentSlide * 100}%)`;
+            // Reset progress bar
+            const bar = document.getElementById('progress-bar');
+            bar.style.animation = 'none';
+            bar.offsetHeight; // force reflow
+            bar.style.animation = 'progressFill 6s linear';
+        }
+
+        function nextSlide() { goToSlide(currentSlide + 1); resetAutoSlide(); }
+        function prevSlide() { goToSlide(currentSlide - 1); resetAutoSlide(); }
+        function startAutoSlide() { autoSlideTimer = setInterval(() => goToSlide(currentSlide + 1), 6000); }
+        function resetAutoSlide() { clearInterval(autoSlideTimer); startAutoSlide(); }
+
+        loadNews();
+
+        // ============ RADIO ============
+        const stations = [
+            { name: 'Free Dom', logo: 'radio-logos/freedom.png', url: 'https://freedomice.streamakaci.com/freedom.mp3', color: '#6c3ec1', bg: 'radio-freedom' },
+            { name: 'Exo FM', logo: 'radio-logos/exofm.png', url: 'https://exofmreunion.ice.infomaniak.ch/exofmreunion-64.aac', color: '#e67e22', bg: 'radio-exofm' },
+            { name: 'Hit FM', logo: 'radio-logos/hitfm.png', url: 'https://hitfm.ice.infomaniak.ch/hitfm-192.mp3', color: '#e74c3c', bg: 'radio-hitfm' },
+        ];
+        let radioPlayer = null;
+        let currentStation = 0;
+        let isPlaying = false;
+
+        function selectStation(idx, btn) {
+            currentStation = idx;
+            document.querySelectorAll('.radio-st').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            else document.querySelectorAll('.radio-st')[idx]?.classList.add('active');
+
+            document.getElementById('radio-name').textContent = stations[idx].name;
+            document.getElementById('radio-logo').innerHTML = `<img src="${stations[idx].logo}" alt="${stations[idx].name}">`;
+            document.getElementById('radio-logo').style.borderColor = stations[idx].color;
+
+            // Change background gradient
+            const widget = document.querySelector('.w-radio');
+            widget.classList.remove('radio-freedom','radio-exofm','radio-hitfm');
+            widget.classList.add(stations[idx].bg);
+
+            if (isPlaying) {
+                if (radioPlayer) { radioPlayer.pause(); radioPlayer = null; }
+                radioPlayer = new Audio(stations[idx].url);
+                radioPlayer.play().catch(() => {});
+            }
+        }
+
+        function toggleRadio() {
+            if (isPlaying) {
+                if (radioPlayer) { radioPlayer.pause(); radioPlayer = null; }
+                isPlaying = false;
+                document.getElementById('radio-play-btn').textContent = '▶';
+                document.getElementById('radio-disc').classList.remove('spinning');
+                document.getElementById('radio-status').textContent = 'En pause';
+            } else {
+                radioPlayer = new Audio(stations[currentStation].url);
+                radioPlayer.volume = document.getElementById('vol-slider').value / 100;
+                radioPlayer.play().catch(() => {});
+                isPlaying = true;
+                document.getElementById('radio-play-btn').textContent = '⏸';
+                document.getElementById('radio-disc').classList.add('spinning');
+                document.getElementById('radio-status').textContent = 'En direct';
+                document.getElementById('radio-name').textContent = stations[currentStation].name;
+                document.getElementById('radio-logo').innerHTML = `<img src="${stations[currentStation].logo}" alt="${stations[currentStation].name}">`;
+            }
+        }
+
+        function nextStation() {
+            selectStation((currentStation + 1) % stations.length);
+        }
+
+        function prevStation() {
+            selectStation((currentStation - 1 + stations.length) % stations.length);
+        }
+
+        function setVolume(val) {
+            if (radioPlayer) radioPlayer.volume = val / 100;
+        }
+
+        selectStation(0);
+
+        // ============ MÉMO ============
+        function getMemos() {
+            return JSON.parse(localStorage.getItem('dashboard-memos') || '[]');
+        }
+
+        function renderMemos() {
+            const memos = getMemos();
+            const container = document.getElementById('memo-list');
+            if (!memos.length) {
+                container.innerHTML = '<div class="memo-empty">Aucune note</div>';
+                return;
+            }
+            container.innerHTML = memos.map((m, i) => `
+                <div class="memo-item${m.done ? ' done' : ''}">
+                    <div class="memo-check${m.done ? ' checked' : ''}" onclick="toggleMemo(${i})"></div>
+                    <div class="memo-text">${m.text}</div>
+                    <span class="memo-delete" onclick="deleteMemo(${i})">✕</span>
+                </div>
+            `).join('');
+        }
+
+        function openMemoPopup() {
+            document.getElementById('memo-popup').classList.add('open');
+            document.getElementById('memo-input').value = '';
+            document.getElementById('memo-input').focus();
+        }
+
+        function closeMemoPopup() {
+            document.getElementById('memo-popup').classList.remove('open');
+        }
+
+        function addMemo() {
+            const text = document.getElementById('memo-input').value.trim();
+            if (!text) return;
+            const memos = getMemos();
+            memos.push({ text, done: false });
+            localStorage.setItem('dashboard-memos', JSON.stringify(memos));
+            closeMemoPopup();
+            renderMemos();
+        }
+
+        function toggleMemo(i) {
+            const memos = getMemos();
+            memos[i].done = !memos[i].done;
+            localStorage.setItem('dashboard-memos', JSON.stringify(memos));
+            renderMemos();
+        }
+
+        function deleteMemo(i) {
+            const memos = getMemos();
+            memos.splice(i, 1);
+            localStorage.setItem('dashboard-memos', JSON.stringify(memos));
+            renderMemos();
+        }
+
+        document.getElementById('memo-popup').addEventListener('click', function(e) {
+            if (e.target === this) closeMemoPopup();
+        });
+
+        // Ajout avec Entrée
+        document.getElementById('memo-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') addMemo();
+        });
+
+        renderMemos();
+
+        // ============ ÉVÉNEMENTS / ANNIVERSAIRES ============
+        const defaultEvents = [
+            { day: 25, month: 12, name: 'Noël', emoji: '🎄', fixed: true },
+            { day: 1, month: 1, name: "Jour de l'An", emoji: '🎉', fixed: true },
+            { day: 14, month: 7, name: 'Fête Nationale', emoji: '🇫🇷', fixed: true },
+            { day: 20, month: 12, name: 'Abolition esclavage', emoji: '✊', fixed: true },
+        ];
+        const monthNames = ['JAN','FÉV','MAR','AVR','MAI','JUN','JUL','AOÛ','SEP','OCT','NOV','DÉC'];
+
+        function getEvents() {
+            const custom = JSON.parse(localStorage.getItem('dashboard-events') || '[]');
+            return [...defaultEvents, ...custom];
+        }
+
+        function renderEvents() {
+            const now = new Date();
+            const events = getEvents();
+            const upcoming = events.map(e => {
+                let d = new Date(now.getFullYear(), e.month - 1, e.day);
+                if (d < now) d = new Date(now.getFullYear() + 1, e.month - 1, e.day);
+                return { ...e, daysUntil: Math.ceil((d - now) / 86400000) };
+            }).sort((a, b) => a.daysUntil - b.daysUntil).slice(0, 2);
+
+            document.getElementById('events').innerHTML = upcoming.map((e, i) => `
+                <div class="event-item">
+                    <div class="event-date-box">
+                        ${e.emoji ? `<div style="font-size:1.3rem;">${e.emoji}</div>` : `<div class="event-date-day">${e.day}</div><div class="event-date-month">${monthNames[e.month - 1]}</div>`}
+                    </div>
+                    <div>
+                        <div class="event-name">${e.name}</div>
+                        <div class="event-in">${e.daysUntil === 0 ? "Aujourd'hui !" : `Dans ${e.daysUntil} jours — <b>${e.day} ${monthNames[e.month-1]}</b>`}</div>
+                    </div>
+                    ${!e.fixed ? `<span class="event-delete" onclick="deleteEvent('${e.name}',${e.day},${e.month})">✕</span>` : ''}
+                </div>
+            `).join('');
+        }
+
+        const eventEmojis = ['🎂','🎉','🎁','❤️','🏖️','✈️','🎓','💼','⚽','🎵','🍽️','💊','🏠','📅','⭐','🔔'];
+        let selectedEmoji = '📅';
+
+        // Build emoji picker
+        (function() {
+            document.getElementById('emoji-picker').innerHTML = eventEmojis.map(e =>
+                `<div class="emoji-opt${e === '📅' ? ' selected' : ''}" onclick="pickEmoji('${e}',this)">${e}</div>`
+            ).join('');
+        })();
+
+        function pickEmoji(emoji, el) {
+            selectedEmoji = emoji;
+            document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function openEventPopup() {
+            document.getElementById('event-popup').classList.add('open');
+            document.getElementById('evt-name').value = '';
+            document.getElementById('evt-date').value = '';
+            selectedEmoji = '📅';
+            document.querySelectorAll('.emoji-opt').forEach(e => {
+                e.classList.toggle('selected', e.textContent === '📅');
+            });
+            document.getElementById('evt-name').focus();
+        }
+
+        function closeEventPopup() {
+            document.getElementById('event-popup').classList.remove('open');
+        }
+
+        function addEvent() {
+            const name = document.getElementById('evt-name').value.trim();
+            const dateVal = document.getElementById('evt-date').value;
+            if (!name || !dateVal) return;
+            const parts = dateVal.split('-');
+            const month = parseInt(parts[1]);
+            const day = parseInt(parts[2]);
+
+            const custom = JSON.parse(localStorage.getItem('dashboard-events') || '[]');
+            custom.push({ day, month, name, emoji: selectedEmoji });
+            localStorage.setItem('dashboard-events', JSON.stringify(custom));
+            closeEventPopup();
+            renderEvents();
+        }
+
+        function deleteEvent(name, day, month) {
+            let custom = JSON.parse(localStorage.getItem('dashboard-events') || '[]');
+            custom = custom.filter(e => !(e.name === name && e.day === day && e.month === month));
+            localStorage.setItem('dashboard-events', JSON.stringify(custom));
+            renderEvents();
+        }
+
+        // Fermer le popup en cliquant à l'extérieur
+        document.getElementById('event-popup').addEventListener('click', function(e) {
+            if (e.target === this) closeEventPopup();
+        });
+
+        renderEvents();
+
+        // ============ PWA ============
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+
+        // PWA install
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+        if (!isStandalone) {
+            let deferredPrompt = null;
+
+            // Chrome / Edge : prompt natif
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                document.getElementById('pwa-install').style.display = 'block';
+            });
+
+            // Fallback : afficher le bouton après 3s si pas de prompt natif
+            setTimeout(() => {
+                if (!deferredPrompt) {
+                    document.getElementById('pwa-install').style.display = 'block';
+                }
+            }, 3000);
+
+            window.installPWA = function() {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then(() => {
+                        document.getElementById('pwa-install').style.display = 'none';
+                        deferredPrompt = null;
+                    });
+                } else {
+                    alert("Pour installer l'app :\n\n• Chrome : Menu ⋮ → Installer l'application\n• Safari : Bouton partage → Sur l'écran d'accueil\n\nNote : il faut ouvrir la page via un serveur (http://) et pas en fichier local (file://)");
+                }
+            };
+
+            window.addEventListener('appinstalled', () => {
+                document.getElementById('pwa-install').style.display = 'none';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head itemtype="https://schema.org/WebSite">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, user-scalable=yes" />
+  <meta name="HandheldFriendly" content="true"/>
+  <meta name="MobileOptimized" content="480"/>
+  <meta name="PalmComputingPlatform" content="true"/>
+	<meta name="referrer" content="origin">
+	<link rel="preload" href="//cdn.onlineradiobox.com/fonts/orb-icons.v2.woff" as="font" crossorigin="anonymous">
+	<link rel="preconnect" href="//cdn.onlineradiobox.com/img/">
+	<link rel="preconnect" href="//pagead2.googlesyndication.com">
+	<link rel="preconnect" href="//www.google-analytics.com">
+	<link rel="preconnect" href="//www.googletagservices.com">
+	<link rel="preconnect" href="//googleads.g.doubleclick.net">
+	<link rel="preconnect" href="//securepubads.g.doubleclick.net">
+	<link rel="preconnect" href="//fonts.googleapis.com">
+	<link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
+	<link href="//fonts.googleapis.com/css2?family=Roboto" rel="stylesheet">
+	<link rel="stylesheet" media="only screen" href="//cdn.onlineradiobox.com/css/main.min.af93eeef.css"/>
+	<!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+	<!--[if lt IE 10]><link rel="stylesheet" media="screen" href="//cdn.onlineradiobox.com/css/ie.min.b59a44d3.css" /><![endif]-->
+
+	<link rel="icon" href="//cdn.onlineradiobox.com/img/favicon.ico" type="image/x-icon"/>
+	<link rel="shortcut icon" href="//cdn.onlineradiobox.com/img/favicon.ico" type="image/x-icon"/>
+	<link rel="apple-touch-icon" href="//cdn.onlineradiobox.com/img/ios_favicon.png"/>
+	<link rel="apple-touch-icon" sizes="57x57" href="//cdn.onlineradiobox.com/img/apple-touch-icon-57x57.png" />
+	<link rel="apple-touch-icon" sizes="60x60" href="//cdn.onlineradiobox.com/img/apple-touch-icon-60x60.png" />
+	<link rel="apple-touch-icon" sizes="72x72" href="//cdn.onlineradiobox.com/img/apple-touch-icon-72x72.png" />
+	<link rel="apple-touch-icon" sizes="76x76" href="//cdn.onlineradiobox.com/img/apple-touch-icon-76x76.png" />
+	<link rel="apple-touch-icon" sizes="114x114" href="//cdn.onlineradiobox.com/img/apple-touch-icon-114x114.png" />
+	<link rel="apple-touch-icon" sizes="120x120" href="//cdn.onlineradiobox.com/img/apple-touch-icon-120x120.png" />
+	<link rel="apple-touch-icon" sizes="144x144" href="//cdn.onlineradiobox.com/img/apple-touch-icon-144x144.png" />
+	<link rel="apple-touch-icon" sizes="152x152" href="//cdn.onlineradiobox.com/img/apple-touch-icon-152x152.png" />
+	<link rel="apple-touch-icon" sizes="180x180" href="//cdn.onlineradiobox.com/img/apple-touch-icon-180x180.png" />
+	<link rel="icon" type="image/png" href="//cdn.onlineradiobox.com/img/favicon-32x32.png" sizes="32x32" />
+	<link rel="icon" type="image/png" href="//cdn.onlineradiobox.com/img/favicon-194x194.png" sizes="194x194" />
+	<link rel="icon" type="image/png" href="//cdn.onlineradiobox.com/img/favicon-96x96.png" sizes="96x96" />
+	<link rel="icon" type="image/png" href="//cdn.onlineradiobox.com/img/android-chrome-192x192.png" sizes="192x192" />
+	<link rel="icon" type="image/png" href="//cdn.onlineradiobox.com/img/favicon-16x16.png" sizes="16x16" />
+	<link rel="manifest" href="//cdn.onlineradiobox.com/img/manifest.json" />
+	<meta name="msapplication-TileColor" content="#2f63a0" />
+	<meta name="msapplication-TileImage" content="//cdn.onlineradiobox.com/img/mstile-144x144.png" />
+	<meta name="theme-color" content="#ffffff" />
+	<meta name="description" content="Listen to free radio of all styles and trends from around the world!" />
+	<meta name="keywords" content="internet radio, radio online, free internet radio online, streaming radio, listen to radio station, web radio" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@onlineradiobox" />
+	<meta property="og:site_name" content="OnlineRadioBox.com" />
+	<meta property="og:locale" content="en-us" />
+	<meta property="og:title" content="Online Radio Box - listen to the radio online for free" />
+	<meta property="og:url" content="https://onlineradiobox.com/img/logo/6/12866.v5.png" />
+	<meta property="og:description" content="Listen to free radio of all styles and trends from around the world!" />
+	<meta property="og:image" content="https://cdn.onlineradiobox.com/img/fb-share_en.png" />
+	<meta property="og:image:width" content="470" />
+	<meta property="og:image:height" content="245" />
+	<meta name="apple-itunes-app" content="app-id=1101437391" />
+	<title>Online Radio Box - listen to the radio online for free</title>
+	<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "WebSite",
+	  "name": "OnlineRadioBox",
+	  "url": "https://onlineradiobox.com"
+	}
+	</script>
+
+
+<!-- InMobi Choice. Consent Manager Tag v3.0 (for TCF 2.2) -->
+<script type="text/javascript" async=true>
+(function() {
+  var host = 'onlineradiobox.com';
+ 
+  var element = document.createElement('script');
+  var firstScript = document.getElementsByTagName('script')[0];
+  var url = 'https://cmp.inmobi.com'
+    .concat('/choice/', 'cd_eHj20FwP5d', '/', host, '/choice.js?tag_version=V3');
+  var uspTries = 0;
+  var uspTriesLimit = 3;
+  element.async = true;
+  element.type = 'text/javascript';
+  element.src = url;
+
+  firstScript.parentNode.insertBefore(element, firstScript);
+
+  function makeStub() {
+    var TCF_LOCATOR_NAME = '__tcfapiLocator';
+    var queue = [];
+    var win = window;
+    var cmpFrame;
+
+    function addFrame() {
+      var doc = win.document;
+      var otherCMP = !!(win.frames[TCF_LOCATOR_NAME]);
+
+      if (!otherCMP) {
+        if (doc.body) {
+          var iframe = doc.createElement('iframe');
+
+          iframe.style.cssText = 'display:none';
+          iframe.name = TCF_LOCATOR_NAME;
+          doc.body.appendChild(iframe);
+        } else {
+          setTimeout(addFrame, 5);
+        }
+      }
+      return !otherCMP;
+    }
+
+    function tcfAPIHandler() {
+      var gdprApplies;
+      var args = arguments;
+
+      if (!args.length) {
+        return queue;
+      } else if (args[0] === 'setGdprApplies') {
+        if (
+          args.length > 3 &&
+          args[2] === 2 &&
+          typeof args[3] === 'boolean'
+        ) {
+          gdprApplies = args[3];
+          if (typeof args[2] === 'function') {
+            args[2]('set', true);
+          }
+        }
+      } else if (args[0] === 'ping') {
+        var retr = {
+          gdprApplies: gdprApplies,
+          cmpLoaded: false,
+          cmpStatus: 'stub'
+        };
+
+        if (typeof args[2] === 'function') {
+          args[2](retr);
+        }
+      } else {
+        if(args[0] === 'init' && typeof args[3] === 'object') {
+          args[3] = Object.assign(args[3], { tag_version: 'V3' });
+        }
+        queue.push(args);
+      }
+    }
+
+    function postMessageEventHandler(event) {
+      var msgIsString = typeof event.data === 'string';
+      var json = {};
+
+      try {
+        if (msgIsString) {
+          json = JSON.parse(event.data);
+        } else {
+          json = event.data;
+        }
+      } catch (ignore) {}
+
+      var payload = json.__tcfapiCall;
+
+      if (payload) {
+        window.__tcfapi(
+          payload.command,
+          payload.version,
+          function(retValue, success) {
+            var returnMsg = {
+              __tcfapiReturn: {
+                returnValue: retValue,
+                success: success,
+                callId: payload.callId
+              }
+            };
+            if (msgIsString) {
+              returnMsg = JSON.stringify(returnMsg);
+            }
+            if (event && event.source && event.source.postMessage) {
+              event.source.postMessage(returnMsg, '*');
+            }
+          },
+          payload.parameter
+        );
+      }
+    }
+
+    while (win) {
+      try {
+        if (win.frames[TCF_LOCATOR_NAME]) {
+          cmpFrame = win;
+          break;
+        }
+      } catch (ignore) {}
+
+      if (win === window.top) {
+        break;
+      }
+      win = win.parent;
+    }
+    if (!cmpFrame) {
+      addFrame();
+      win.__tcfapi = tcfAPIHandler;
+      win.addEventListener('message', postMessageEventHandler, false);
+    }
+  };
+
+  makeStub();
+
+  function makeGppStub() {
+    const CMP_ID = 10;
+    const SUPPORTED_APIS = [
+      '2:tcfeuv2',
+      '6:uspv1',
+      '7:usnatv1',
+      '8:usca',
+      '9:usvav1',
+      '10:uscov1',
+      '11:usutv1',
+      '12:usctv1'
+    ];
+
+    window.__gpp_addFrame = function (n) {
+      if (!window.frames[n]) {
+        if (document.body) {
+          var i = document.createElement("iframe");
+          i.style.cssText = "display:none";
+          i.name = n;
+          document.body.appendChild(i);
+        } else {
+          window.setTimeout(window.__gpp_addFrame, 10, n);
+        }
+      }
+    };
+    window.__gpp_stub = function () {
+      var b = arguments;
+      __gpp.queue = __gpp.queue || [];
+      __gpp.events = __gpp.events || [];
+
+      if (!b.length || (b.length == 1 && b[0] == "queue")) {
+        return __gpp.queue;
+      }
+
+      if (b.length == 1 && b[0] == "events") {
+        return __gpp.events;
+      }
+
+      var cmd = b[0];
+      var clb = b.length > 1 ? b[1] : null;
+      var par = b.length > 2 ? b[2] : null;
+      if (cmd === "ping") {
+        clb(
+          {
+            gppVersion: "1.1", // must be “Version.Subversion”, current: “1.1”
+            cmpStatus: "stub", // possible values: stub, loading, loaded, error
+            cmpDisplayStatus: "hidden", // possible values: hidden, visible, disabled
+            signalStatus: "not ready", // possible values: not ready, ready
+            supportedAPIs: SUPPORTED_APIS, // list of supported APIs
+            cmpId: CMP_ID, // IAB assigned CMP ID, may be 0 during stub/loading
+            sectionList: [],
+            applicableSections: [-1],
+            gppString: "",
+            parsedSections: {},
+          },
+          true
+        );
+      } else if (cmd === "addEventListener") {
+        if (!("lastId" in __gpp)) {
+          __gpp.lastId = 0;
+        }
+        __gpp.lastId++;
+        var lnr = __gpp.lastId;
+        __gpp.events.push({
+          id: lnr,
+          callback: clb,
+          parameter: par,
+        });
+        clb(
+          {
+            eventName: "listenerRegistered",
+            listenerId: lnr, // Registered ID of the listener
+            data: true, // positive signal
+            pingData: {
+              gppVersion: "1.1", // must be “Version.Subversion”, current: “1.1”
+              cmpStatus: "stub", // possible values: stub, loading, loaded, error
+              cmpDisplayStatus: "hidden", // possible values: hidden, visible, disabled
+              signalStatus: "not ready", // possible values: not ready, ready
+              supportedAPIs: SUPPORTED_APIS, // list of supported APIs
+              cmpId: CMP_ID, // list of supported APIs
+              sectionList: [],
+              applicableSections: [-1],
+              gppString: "",
+              parsedSections: {},
+            },
+          },
+          true
+        );
+      } else if (cmd === "removeEventListener") {
+        var success = false;
+        for (var i = 0; i < __gpp.events.length; i++) {
+          if (__gpp.events[i].id == par) {
+            __gpp.events.splice(i, 1);
+            success = true;
+            break;
+          }
+        }
+        clb(
+          {
+            eventName: "listenerRemoved",
+            listenerId: par, // Registered ID of the listener
+            data: success, // status info
+            pingData: {
+              gppVersion: "1.1", // must be “Version.Subversion”, current: “1.1”
+              cmpStatus: "stub", // possible values: stub, loading, loaded, error
+              cmpDisplayStatus: "hidden", // possible values: hidden, visible, disabled
+              signalStatus: "not ready", // possible values: not ready, ready
+              supportedAPIs: SUPPORTED_APIS, // list of supported APIs
+              cmpId: CMP_ID, // CMP ID
+              sectionList: [],
+              applicableSections: [-1],
+              gppString: "",
+              parsedSections: {},
+            },
+          },
+          true
+        );
+      } else if (cmd === "hasSection") {
+        clb(false, true);
+      } else if (cmd === "getSection" || cmd === "getField") {
+        clb(null, true);
+      }
+      //queue all other commands
+      else {
+        __gpp.queue.push([].slice.apply(b));
+      }
+    };
+    window.__gpp_msghandler = function (event) {
+      var msgIsString = typeof event.data === "string";
+      try {
+        var json = msgIsString ? JSON.parse(event.data) : event.data;
+      } catch (e) {
+        var json = null;
+      }
+      if (typeof json === "object" && json !== null && "__gppCall" in json) {
+        var i = json.__gppCall;
+        window.__gpp(
+          i.command,
+          function (retValue, success) {
+            var returnMsg = {
+              __gppReturn: {
+                returnValue: retValue,
+                success: success,
+                callId: i.callId,
+              },
+            };
+            event.source.postMessage(msgIsString ? JSON.stringify(returnMsg) : returnMsg, "*");
+          },
+          "parameter" in i ? i.parameter : null,
+          "version" in i ? i.version : "1.1"
+        );
+      }
+    };
+    if (!("__gpp" in window) || typeof window.__gpp !== "function") {
+      window.__gpp = window.__gpp_stub;
+      window.addEventListener("message", window.__gpp_msghandler, false);
+      window.__gpp_addFrame("__gppLocator");
+    }
+  };
+
+  makeGppStub();
+
+  var uspStubFunction = function() {
+    var arg = arguments;
+    if (typeof window.__uspapi !== uspStubFunction) {
+      setTimeout(function() {
+        if (typeof window.__uspapi !== 'undefined') {
+          window.__uspapi.apply(window.__uspapi, arg);
+        }
+      }, 500);
+    }
+  };
+
+  var checkIfUspIsReady = function() {
+    uspTries++;
+    if (window.__uspapi === uspStubFunction && uspTries < uspTriesLimit) {
+      console.warn('USP is not accessible');
+    } else {
+      clearInterval(uspInterval);
+    }
+  };
+
+  if (typeof window.__uspapi === 'undefined') {
+    window.__uspapi = uspStubFunction;
+    var uspInterval = setInterval(checkIfUspIsReady, 6000);
+  }
+})();
+</script>
+<!-- End InMobi Choice. Consent Manager Tag v3.0 (for TCF 2.2) -->
+
+	
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-52815707-2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-52815707-2');
+  gtag('config', 'G-7LD76EP8L7');
+</script>
+
+<script>window.noads=true;</script>
+<link rel="preconnect" href="https://a.pub.network/" crossorigin />
+<link rel="preconnect" href="https://b.pub.network/" crossorigin />
+<link rel="preconnect" href="https://c.pub.network/" crossorigin />
+<link rel="preconnect" href="https://d.pub.network/" crossorigin />
+<link rel="preconnect" href="https://btloader.com/" crossorigin />
+<link rel="preconnect" href="https://api.btloader.com/" crossorigin />
+<link rel="preconnect" href="https://cdn.confiant-integrations.net" crossorigin />
+<!-- Below is a link to a CSS file that accounts for Cumulative Layout Shift, a new Core Web Vitals subset that Google uses to help rank your site in search -->
+<!-- The file is intended to eliminate the layout shifts that are seen when ads load into the page. If you don't want to use this, simply remove this file -->
+<!-- To find out more about CLS, visit https://web.dev/vitals/ -->
+<link rel="stylesheet" href="https://a.pub.network/onlineradiobox-com/cls.css">
+<script data-cfasync="false" type="text/javascript">
+  var freestar = freestar || {};
+  freestar.queue = freestar.queue || [];
+  freestar.config = freestar.config || {};
+  freestar.config.enabled_slots = [];
+  freestar.initCallback = function () { (freestar.config.enabled_slots.length === 0) ? freestar.initCallbackCalled = false : freestar.newAdSlots(freestar.config.enabled_slots) }
+  if (document.documentElement.clientWidth >= 768) {
+    freestar.config.disabledProducts = {
+      googleInterstitial: true
+    }
+  }
+  
+</script>
+<script src="https://a.pub.network/onlineradiobox-com/pubfig.min.js" data-cfasync="false" async></script>
+
+<script>
+
+</script>
+<script data-sdk="l/1.1.11" data-cfasync="false" nowprocket src="https://html-load.com/loader.min.js" charset="UTF-8"></script>
+<script nowprocket>(function(){function t(o,e){const r=n();return(t=function(t,n){return r[t-=384]})(o,e)}function n(){const t=["type","last_bfa_at","&domain=","102LYbpmY","localStorage","write","rtt","https://report.error-report.com/modal?eventId=&error=Vml0YWwgQVBJIGJsb2NrZWQ%3D&domain=","contains","16kduoiF","name","split","onLine","src","Fallback Failed","display","recovery","outerHTML","as_","507790rZlnss","data","https://report.error-report.com/modal?eventId=","connection","textContent","as_index","querySelectorAll","toString","charCodeAt","message","POST","&error=","url","check","https://","hostname","link,style","/loader.min.js","1140036CjxGRI","btoa","concat","script","6789231DCXYYU","appendChild","map","Script not found","height","width","now","getBoundingClientRect","260238QFdSUT","documentElement","querySelector","from","error","location","Failed to load script: ","_fa_","value","close-error-report","loader_light","removeEventListener","&url=","style","href","loader-check","currentScript","as_modal_loaded","iframe",'/loader.min.js"]',"attributes","VGhlcmUgd2FzIGEgcHJvYmxlbSBsb2FkaW5nIHRoZSBwYWdlLiBQbGVhc2UgY2xpY2sgT0sgdG8gbGVhcm4gbW9yZS4=","none","928974xztqNb","searchParams","reload","setAttribute",'script[src*="//',"length","append","createElement","addEventListener","host","title","https://error-report.com/report","getComputedStyle","forEach","remove","13558faTYZC","setItem","340823SZkyVS","width: 100vw; height: 100vh; z-index: 2147483647; position: fixed; left: 0; top: 0;","https://report.error-report.com/modal?eventId=&error=","text","Cannot find currentScript"];return(n=function(){return t})()}(function(){const o=t,e=n();for(;;)try{if(145337===parseInt(o(459))/1+-parseInt(o(403))/2*(parseInt(o(413))/3)+-parseInt(o(447))/4+-parseInt(o(429))/5+-parseInt(o(388))/6+-parseInt(o(405))/7*(parseInt(o(419))/8)+parseInt(o(451))/9)break;e.push(e.shift())}catch(t){e.push(e.shift())}})(),(()=>{"use strict";const n=t,o=n=>{const o=t;let e=0;for(let t=0,r=n[o(393)];t<r;t++)e=(e<<5)-e+n[o(437)](t),e|=0;return e},e=class{static[n(442)](){const t=n;var e,r;let c=arguments[t(393)]>0&&void 0!==arguments[0]?arguments[0]:t(426),a=!(arguments[t(393)]>1&&void 0!==arguments[1])||arguments[1];const i=Date[t(457)](),s=i-i%864e5,d=s-864e5,l=s+864e5,u=t(428)+o(c+"_"+s),w=t(428)+o(c+"_"+d),h=t(428)+o(c+"_"+l);return u!==w&&u!==h&&w!==h&&!(null!==(e=null!==(r=window[u])&&void 0!==r?r:window[w])&&void 0!==e?e:window[h])&&(a&&(window[u]=!0,window[w]=!0,window[h]=!0),!0)}};function r(o,e){const r=n;try{window[r(414)][r(404)](window[r(464)][r(397)]+r(466)+btoa(r(411)),Date[r(457)]()[r(436)]())}catch(t){}try{!async function(n,o){const e=r;try{if(await async function(){const n=t;try{if(await async function(){const n=t;if(!navigator[n(422)])return!0;try{await fetch(location[n(473)])}catch(t){return!0}return!1}())return!0;try{if(navigator[n(432)][n(416)]>1e3)return!0}catch(t){}return!1}catch(t){return!1}}())return;const r=await async function(n){const o=t;try{const t=new URL(o(399));t[o(389)][o(394)](o(410),o(469)),t[o(389)][o(394)](o(398),""),t[o(389)][o(394)](o(438),n),t[o(389)][o(394)](o(441),location[o(473)]);const e=await fetch(t[o(473)],{method:o(439)});return await e[o(408)]()}catch(t){return o(463)}}(n);document[e(435)](e(445))[e(401)]((t=>{const n=e;t[n(402)](),t[n(433)]=""}));let a=!1;window[e(396)](e(438),(t=>{const n=e;n(476)===t[n(430)]&&(a=!0)}));const i=document[e(395)](e(477));i[e(423)]=e(431)[e(449)](r,e(440))[e(449)](btoa(n),e(412))[e(449)](o,e(471))[e(449)](btoa(location[e(473)])),i[e(391)](e(472),e(406)),document[e(460)][e(452)](i);const s=t=>{const n=e;n(468)===t[n(430)]&&(i[n(402)](),window[n(470)](n(438),s))};window[e(396)](e(438),s);const d=()=>{const t=e,n=i[t(458)]();return t(387)!==window[t(400)](i)[t(425)]&&0!==n[t(456)]&&0!==n[t(455)]};let l=!1;const u=setInterval((()=>{if(!document[e(418)](i))return clearInterval(u);d()||l||(clearInterval(u),l=!0,c(n,o))}),1e3);setTimeout((()=>{a||l||(l=!0,c(n,o))}),3e3)}catch(t){c(n,o)}}(o,e)}catch(t){c(o,e)}}function c(t,o){const e=n;try{const n=atob(e(386));!1!==confirm(n)?location[e(473)]=e(407)[e(449)](btoa(t),e(412))[e(449)](o,e(471))[e(449)](btoa(location[e(473)])):location[e(390)]()}catch(t){location[e(473)]=e(417)[e(449)](o)}}(()=>{const t=n,o=n=>t(465)[t(449)](n);let c="";try{var a,i;null===(a=document[t(475)])||void 0===a||a[t(402)]();const n=null!==(i=function(){const n=t,o=n(434)+window[n(448)](window[n(464)][n(444)]);return window[o]}())&&void 0!==i?i:0;if(!e[t(442)](t(474),!1))return;const s="html-load.com,fb.html-load.com,content-loader.com,fb.content-loader.com"[t(421)](",");c=s[0];const d=document[t(461)](t(392)[t(449)](s[n],t(384)));if(!d)throw new Error(t(454));const l=Array[t(462)](d[t(385)])[t(453)]((n=>({name:n[t(420)],value:n[t(467)]})));if(n+1<s[t(393)])return function(n,o){const e=t,r=e(434)+window[e(448)](window[e(464)][e(444)]);window[r]=o}(0,n+1),void function(n,o){const e=t;var r;const c=document[e(395)](e(450));o[e(401)]((t=>{const n=e;let{name:o,value:r}=t;return c[n(391)](o,r)})),c[e(391)](e(423),e(443)[e(449)](n,e(446))),document[e(415)](c[e(427)]);const a=null===(r=document[e(475)])||void 0===r?void 0:r[e(427)];if(!a)throw new Error(e(409));document[e(415)](a)}(s[n+1],l);r(o(t(424)),c)}catch(n){try{n=n[t(436)]()}catch(t){}r(o(n),c)}})()})();
+})();</script>
+</head>
+
+<body itemscope itemtype="https://schema.org/WebPage">
+
+
+<audio id="top_player" crossorigin="true" style="width:1px;height:1px;overflow:hidden;position:absolute;"></audio>
+<div class="player">
+	<div class="player__promo">
+		<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 296"><path fill="#212838" d="M837.95,82.84L491.46,282.89c-30.2,17.43-67.38,17.49-97.63,0.15L49.58,85.67 c-30.52-17.5-49.11-50.03-49-85.22V0H0v296h888V2.06C886.56,35.49,867.07,66.03,837.95,82.84z"/></svg></figure>
+		<section>
+			<p>Install the free Online Radio Box app for your smartphone and listen to your favorite radio stations online - wherever you are!</p>
+			<button class="player__promo__close" id="player__promo__close">No, thanks</button>
+			
+	<span id="banner-android-app-link" class="link--playmarket" role="button" style="display:none">
+		
+	<a href="https://play.google.com/store/apps/details?id=com.finallevel.radiobox&amp;referrer=utm_campaign%3Dads%26utm_medium%3Dreferral%26utm_source%3Dplayer" target="_blank">
+		<img alt="Get it on Google Play" src="//cdn.onlineradiobox.com/img/google-play-badge2_en.png">
+	</a>
+
+	</span>
+
+			
+	<span id="banner-ios-app-link" class="link--playmarket" role="button" style="display:none">
+		
+	<a href="https://geo.itunes.apple.com/us/app/id1101437391?referrer=utm_campaign%3Dads%26utm_medium%3Dreferral%26utm_source%3Dplayer" target="_blank">
+		<img alt="Download on the App Store" src="//cdn.onlineradiobox.com/img/app-store-en.svg">
+	</a>
+
+	</span>
+
+		</section>
+	</div>
+	<div class="player__section">
+		<div class="player__station">
+<a href="" target="_blank" class="player__station__to-applemusic" id="top_player_apple" style="display:none">Listen on Apple Music</a>			
+			<figure class="player__station__title" id="top_player_title">
+			</figure>
+			<span id="top_player_track" class="player__station__track" loading="loading" playing="playing" error="playback error" not_supported="this browser can&#39;t play it" external="Listen now (Opens in popup player)" stopped="stopped broadcasting" geo_blocked="Not available in your country"></span>
+		<!--/player__station-->
+		</div>
+
+		<div class="player__controls" role="toolbar">
+<button class="b-favorite" data-toggle="modal" data-target="#popup_auth" title="Add to my favorites"></button>
+			<button class="b-bwd" id="top_player_bwd" title="Previous station"></button>
+			<button class="b-play" id="b_top_play" role="button" title="Listen to radio"></button>
+			<button class="b-fwd" id="top_player_fwd" title="Next station"></button>
+
+			<div class="player__volume" id="top_vol_panel">
+				<button class="b-volume" id="b_vol_control" title="Volume control"></button>
+				<div class="player__volume__slider" role="slider" id="top_volume_slider" aria-label="volume_level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="" aria-orientation="vertical">
+					<div class="b-slider" id="top_volume_control"></div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="player__citatis">
+			<div class="player__citatis-quote collapse" id="player-quote" aria-expanded="false" style="height: 0px;">
+				<a href="" id="player_citatis_author_link" class="player__citatis-quote__link" target="citatis">
+					<h2></h2>
+					<blockquote>
+					</blockquote>
+				</a>
+				<a href="https://citatis.com/" target="citatis">more quotes</a>
+				<span class="more collapsed" data-target="#player-quote" data-toggle="collapse" aria-expanded="false" role="button" aria-label="more quotes"></span>
+			</div>
+			<img src="//cdn.onlineradiobox.com/img/citatis-sign.svg" alt="citatis_image_alt" data-target="#player-quote" data-toggle="collapse" aria-expanded="false" role="button" class="collapsed" style="display:none">
+		</div>
+		
+	</div>
+</div>
+<script>
+	window._dashurl="//cdn.onlineradiobox.com/js/videojs-contrib-dash.min.aaddbdf7.js";
+	window._hlsurl="//cdn.onlineradiobox.com/js/hls-1.6.5.min.84114ded.js";
+</script>
+<div class="wrapper" id="bodyW">
+<header>
+			
+
+
+	<div class="header">
+		<a href="/" class="header__logo"></a>
+		<a href="/" class="projectbar__logo" title="Online Radio Box. Stay tuned!">Online Radio Box</a>
+		<a class="header__favorites ajax" href="/favorites/"></a>
+		<span class="header__toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-label="Site navigation" role="button"></span>
+
+		<nav id="navbar" class="collapse">
+			<ul class="header__navbar" aria-expanded="false" role="navigation" aria-label="Site navigation">
+				
+				<li class="navbar__country active" role="menuitem">
+					<a href="/re/" class="ajax i-flag re">All stations</a>
+				</li>
+				
+				<li class="navbar__favorites" role="menuitem">
+					<a href="/favorites/" class="ajax">Favorites</a>
+				</li>
+				
+				<li class="navbar__tags" role="menuitem">
+<a href="/genres/" class="ajax">Genres</a>	
+				</li>
+				
+				<li class="navbar__tracks" role="menuitem">
+					<a href="/music/" class="ajax">Music</a>
+				</li>
+				
+				<li class="navbar__countries" role="menuitem">
+					<a href="/Africa/" class="ajax">Reunion</a>
+				</li>
+				
+			</ul>
+
+			<div class="header__projectbar" role="toolbar" aria-label="Project bar">
+				<a href="/" class="projectbar__logo">Online Radio Box</a>
+				<ul class="projects-links">
+					
+					<li aria-label="casualgamescollection"><a class="i-casualgamescollection" target="_blank" href="https://casualgamescollection.com/" rel="noopener">Games</a></li>
+					<li aria-label="puzzlegarage"><a class="i-puzzlegarage" target="_blank" href="https://puzzlegarage.com/" onclick="this.href='https://puzzlegarage.com/?utm_source=orb&amp;utm_medium=link&amp;utm_campaign=puzzle'" rel="noopener">Puzzles</a></li>
+					<li aria-label="solitaire"><a class="i-solitaire" target="_blank" href="https://solitairehut.com/" onclick="this.href='https://solitairehut.com/?utm_source=orb&amp;utm_medium=link&amp;utm_campaign=solitaire'" rel="noopener">Solitaire</a></li>
+					<li aria-label="mahjongcheste"><a class="i-mahjongchest" target="_blank" href="https://mahjongchest.com/" onclick="this.href='https://mahjongchest.com/?utm_source=orb&amp;utm_medium=link&amp;utm_campaign=mahjong'" rel="noopener">Mahjong</a></li>
+					<li aria-label="sudoku"><a class="i-sudoku" target="_blank" href="https://sudokutable.com/" onclick="this.href='https://sudokutable.com/?utm_source=orb&amp;utm_medium=link&amp;utm_campaign=sudoku'" rel="noopener">Sudoku</a></li>
+					<li aria-label="minesweeperquest"><a class="i-minesweeperquest" target="_blank" href="https://minesweeperquest.com/" onclick="this.href='https://minesweeperquest.com/?utm_source=orb&amp;utm_medium=link&amp;utm_campaign=minesweeper'" rel="noopener">Minesweeper</a></li>
+					<li aria-label="colorsbattle"><a class="i-colorsbattle" target="_blank" href="https://colorsbattle.com/" onclick="this.href='https://colorsbattle.com/?utm_source=orb&amp;utm_medium=link&amp;utm_campaign=colorsbattle'" rel="noopener">Colors Battle</a></li>
+					<li aria-label="reversibattle"><a class="i-reversibattle" target="_blank" href="https://reversibattle.com/" onclick="this.href='https://reversibattle.com/?utm_source=orb&amp;utm_medium=link&amp;utm_campaign=reversi'" rel="noopener">Reversi</a></li>
+					<li aria-label="backgammon"><a class="i-backgammon" target="_blank" href="https://backgammoncity.com/" onclick="this.href='https://backgammoncity.com/?utm_source=orb&amp;utm_medium=link&amp;utm_campaign=backgammon'" rel="noopener">Backgammon</a></li>
+				</ul>
+				
+					<span class="i-login" data-toggle="modal" data-target="#popup_auth" role="button">Log in</span>
+				
+				<!--.header__projectbar-->
+			</div>
+		</nav>
+		<!--.header-->
+	</div>
+</header>
+
+<div class="panel alert--favorite collapse" id="addToFavouritesPopup" role="alertdialog">
+	<span class="alert__i-close" data-toggle="collapse" id="addToFavouritesClose" data-target="#addToFavouritesPopup" aria-expanded="true" role="button">×</span>
+	<div class="alert__content">
+		Like <b></b>? <span class="link"data-toggle="modal" data-target="#popup_auth" role="button">Save it to your favorites</span>
+	</div>
+</div>
+
+<div class="panel alert--reviews collapse" id="alert_reviews" role="alertdialog">
+	<span class="alert__i-close" data-toggle="collapse" id="add_review_close" data-target="#alert_reviews" aria-expanded="true" role="button">×</span>
+	<div class="alert__content">
+		Like <b></b>? <span class="link"data-toggle="modal" data-target="#popup_auth" role="button">Leave your review!</span>
+	</div>
+</div>
+
+<div class="panel alert--puzzlegarage collapse" id="alert_puzzlegarage" role="alertdialog">
+	<span class="alert__i-close" id="alert_puzzlegarage_close" data-toggle="collapse" data-target="#alert_puzzlegarage" aria-expanded="true" role="button">×</span>	<ul class="alert__content">
+		<li>
+			<span>Have a free moment?<br>
+				<a href="https://puzzlegarage.com/" onclick="this.href='https://puzzlegarage.com/?utm_source=orb&utm_medium=advert&utm_campaign=puzzle'"  target="_blank">Play jigsaw puzzles for free!</a>
+			</span>
+		</li>
+		<li>
+			<ul class="list-previews">
+	
+	<li class="list-previews__item">
+		<a href="https://puzzlegarage.com/puzzle/21889/" onclick="this.href='https://puzzlegarage.com/puzzle/21889/?utm_source=orb&utm_medium=advert&utm_campaign=puzzle'" target="_blank">
+			<picture title="Old travel suitcases">
+				<source srcset="https://cdn.puzzlegarage.com/img/puzzle/1/21889_thumb.v1.webp, https://cdn.puzzlegarage.com/img/puzzle/1/21889_thumb_r.v1.webp 2x" type="image/webp">
+				<img loading="lazy" src="https://cdn.puzzlegarage.com/img/puzzle/1/21889_thumb.v1.jpg" srcset="https://cdn.puzzlegarage.com/img/puzzle/1/21889_thumb.v1.jpg, https://cdn.puzzlegarage.com/img/puzzle/1/21889_thumb_r.v1.jpg 2x" alt="Old travel suitcases">
+			</picture>
+		</a>
+	</li>
+	
+	<li class="list-previews__item">
+		<a href="https://puzzlegarage.com/puzzle/21284/" onclick="this.href='https://puzzlegarage.com/puzzle/21284/?utm_source=orb&utm_medium=advert&utm_campaign=puzzle'" target="_blank">
+			<picture title="Eduard Gaertner: Klosterstrasse, Berlin">
+				<source srcset="https://cdn.puzzlegarage.com/img/puzzle/4/21284_thumb.v2.webp, https://cdn.puzzlegarage.com/img/puzzle/4/21284_thumb_r.v2.webp 2x" type="image/webp">
+				<img loading="lazy" src="https://cdn.puzzlegarage.com/img/puzzle/4/21284_thumb.v2.jpg" srcset="https://cdn.puzzlegarage.com/img/puzzle/4/21284_thumb.v2.jpg, https://cdn.puzzlegarage.com/img/puzzle/4/21284_thumb_r.v2.jpg 2x" alt="Eduard Gaertner: Klosterstrasse, Berlin">
+			</picture>
+		</a>
+	</li>
+	
+	<li class="list-previews__item">
+		<a href="https://puzzlegarage.com/puzzle/16131/" onclick="this.href='https://puzzlegarage.com/puzzle/16131/?utm_source=orb&utm_medium=advert&utm_campaign=puzzle'" target="_blank">
+			<picture title="Long-eared bat">
+				<source srcset="https://cdn.puzzlegarage.com/img/puzzle/3/16131_thumb.v1.webp, https://cdn.puzzlegarage.com/img/puzzle/3/16131_thumb_r.v1.webp 2x" type="image/webp">
+				<img loading="lazy" src="https://cdn.puzzlegarage.com/img/puzzle/3/16131_thumb.v1.jpg" srcset="https://cdn.puzzlegarage.com/img/puzzle/3/16131_thumb.v1.jpg, https://cdn.puzzlegarage.com/img/puzzle/3/16131_thumb_r.v1.jpg 2x" alt="Long-eared bat">
+			</picture>
+		</a>
+	</li>
+	
+	<li class="list-previews__item">
+		<a href="https://puzzlegarage.com/puzzle/21874/" onclick="this.href='https://puzzlegarage.com/puzzle/21874/?utm_source=orb&utm_medium=advert&utm_campaign=puzzle'" target="_blank">
+			<picture title="Roasted red peppers">
+				<source srcset="https://cdn.puzzlegarage.com/img/puzzle/12/21874_thumb.v1.webp, https://cdn.puzzlegarage.com/img/puzzle/12/21874_thumb_r.v1.webp 2x" type="image/webp">
+				<img loading="lazy" src="https://cdn.puzzlegarage.com/img/puzzle/12/21874_thumb.v1.jpg" srcset="https://cdn.puzzlegarage.com/img/puzzle/12/21874_thumb.v1.jpg, https://cdn.puzzlegarage.com/img/puzzle/12/21874_thumb_r.v1.jpg 2x" alt="Roasted red peppers">
+			</picture>
+		</a>
+	</li>
+	
+			<!--/list-previews-->
+			</ul>
+		</li>
+	<!--/alert__content-->
+	</ul>
+</div>
+
+
+
+<div class="panel alert--mahjong collapse" id="alert_mahjong" role="alertdialog">
+	<span class="alert__i-close" data-toggle="collapse" data-target="#alert_mahjong" aria-expanded="true" role="button" id="alert_mahjong_close">×</span>
+	<ul class="alert__content">
+		<li>
+			<ul class="list-previews">
+				
+				<li class="list-previews__item" id="mahjong-0">
+					<a href="https://mahjongchest.com/" target="_blank" onclick="this.href='https://mahjongchest.com/?utm_source=orb&utm_medium=advert&utm_campaign=mahjong'">
+						<img src="//cdn.onlineradiobox.com/img/mhj_banner-orbpopup.png" data-mahjong="" alt="" style="opacity: 0;">
+						<img src="//cdn.onlineradiobox.com/img/mhj_banner-orbpopup-bg3.jpg" alt="Mahjong Waves">
+					</a>
+				</li>
+				
+				<li class="list-previews__item" id="mahjong-1">
+					<a href="https://mahjongchest.com/" target="_blank" onclick="this.href='https://mahjongchest.com/?utm_source=orb&utm_medium=advert&utm_campaign=mahjong'">
+						<img src="//cdn.onlineradiobox.com/img/mhj_banner-orbpopup.png" data-mahjong="" alt="" style="opacity: 0;">
+						<img src="//cdn.onlineradiobox.com/img/mhj_banner-orbpopup-bg1.jpg" alt="Mahjong Candy">
+					</a>
+				</li>
+				
+				<li class="list-previews__item" id="mahjong-2">
+					<a href="https://mahjongchest.com/" target="_blank" onclick="this.href='https://mahjongchest.com/?utm_source=orb&utm_medium=advert&utm_campaign=mahjong'">
+						<img src="//cdn.onlineradiobox.com/img/mhj_banner-orbpopup.png" data-mahjong="" alt="" style="opacity: 0;">
+						<img src="//cdn.onlineradiobox.com/img/mhj_banner-orbpopup-bg4.jpg" alt="Mahjong Triangle">
+					</a>
+				</li>
+				
+				<li class="list-previews__item" id="mahjong-3">
+					<a href="https://mahjongchest.com/" target="_blank" onclick="this.href='https://mahjongchest.com/?utm_source=orb&utm_medium=advert&utm_campaign=mahjong'">
+						<img src="//cdn.onlineradiobox.com/img/mhj_banner-orbpopup.png" data-mahjong="" alt="" style="opacity: 0;">
+						<img src="//cdn.onlineradiobox.com/img/mhj_banner-orbpopup-bg2.jpg" alt="Mahjong Snowflake">
+					</a>
+				</li>
+				
+			<!--/list-previews-->
+			</ul>
+		</li>
+		<li>
+			Have a free moment?<br><a href="https://mahjongchest.com/" target="_blank" onclick="this.href='https://mahjongchest.com/?utm_source=orb&utm_medium=advert&utm_campaign=mahjong'">Play the best Mahjong games online!</a>
+		</li>
+	<!--/alert__content-->
+	</ul>
+</div>
+
+<div class="page">
+
+<link rel="stylesheet" media="screen" href="//cdn.onlineradiobox.com/css/404.min.c536c894.css" />
+
+<div class="container--404">
+<span class="led"><i class="d_matrix"></i>
+<i class="d _4"></i><i class="d _0"></i><i class="d _4"></i>
+</span>
+	<h1>No Signal</h1>
+	The source of signal is not available
+	</div>
+</div>
+
+<!--/wrapper-->
+</div>
+
+<footer class="footer">
+<section class="footer__section" id="footer-section">
+<div  class="footer__current">
+			<a href="/re/" class="ajax footer__current__link">
+				Online Radio <span class="footer__current__link__country">Reunion</span> <i class="i-flag re"></i>
+			</a>
+
+	<span class="footer__language-toggle dropup">Language:<br /><span id="dLang" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" role="button">English</span>
+<div class="dropdown-menu" aria-labelledby="dLang">
+<ul class="lang-menu" role="menu">
+<li class="active"><a href="?lang=en">English</a></li><li><a href="?lang=es">Español</a></li><li><a href="?lang=de">Deutsch</a></li><li><a href="?lang=fr">Français</a></li><li><a href="?lang=pt">Português</a></li><li><a href="?lang=ru">Русский</a></li>
+</ul>
+<ul class="lang-menu" role="menu">
+<li><a href="?lang=sq">Shqip</a></li><li><a href="?lang=az">Azərbaycan dili</a></li><li><a href="?lang=be">Беларуская</a></li><li><a href="?lang=bg">Български</a></li><li><a href="?lang=cs">Čeština</a></li><li><a href="?lang=da">Dansk</a></li><li><a href="?lang=el">Ελληνικά</a></li><li><a href="?lang=et">Eesti keel</a></li><li><a href="?lang=fi">Suomen kieli</a></li><li><a href="?lang=ja">日本語</a></li><li><a href="?lang=hr">Hrvatski</a></li><li><a href="?lang=id">Bahasa Indonesia</a></li><li><a href="?lang=it">Italiano</a></li><li><a href="?lang=hu">Magyar</a></li><li><a href="?lang=ms">Bahasa Melayu</a></li><li><a href="?lang=nl">Nederlands</a></li><li><a href="?lang=ko">한국어</a></li><li><a href="?lang=lv">Latviešu valoda</a></li><li><a href="?lang=lt">Lietuvių kalba</a></li><li><a href="?lang=mk">Македонски</a></li><li><a href="?lang=no">Norsk</a></li><li><a href="?lang=pl">Polski</a></li><li><a href="?lang=ro">Română</a></li><li><a href="?lang=sr">Srpski</a></li><li><a href="?lang=sk">Slovenský</a></li><li><a href="?lang=sl">Slovenski</a></li><li><a href="?lang=sv">Svenska</a></li><li><a href="?lang=th"> ภาษาไทย</a></li><li><a href="?lang=tr">Türkçe</a></li><li><a href="?lang=uk">Українська</a></li>
+</ul>
+</div>
+	</span>
+</div>
+
+<dl class="footer__suggestions">
+	<dt>Neighbour countries</dt>
+	<dd>
+		<ul class="footer__countries-list" role="directory">
+<li><a href="/mg/" class="ajax i-flag mg">Madagascar</a></li><li><a href="/mu/" class="ajax i-flag mu">Mauritius</a></li><li><a href="/km/" class="ajax i-flag km">Comoros</a></li><li><a href="/sc/" class="ajax i-flag sc">Seychelles</a></li>
+		</ul>
+	</dd>
+
+<dt>Popular countries</dt>
+<dd>
+
+	<ul class="footer__countries-list" role="directory">
+<li><a href="/us/" class="ajax i-flag us">United States</a></li><li><a href="/uk/" class="ajax i-flag uk">United Kingdom</a></li><li><a href="/ca/" class="ajax i-flag ca">Canada</a></li><li><a href="/gh/" class="ajax i-flag gh">Ghana</a></li>
+	</ul>
+</dd>
+<dt class="footer__playmarket">
+
+<h3>Listen to <b>online radio</b> on your smartphone for free with the <a href="/android">Android</a> or <a href="https://geo.itunes.apple.com/us/app/id1101437391?referrer=utm_campaign%3Dhomepage%26utm_medium%3Dreferral%26utm_source%3Dradiobox">iOS</a> application!</h3>
+</dt>
+<!--/footer__countries-->
+</dl>
+
+<div class="footer__additional">
+<ul class="footer__mainland-list" role="directory">
+<li class=&#34;active&#34;><a href="/Africa/" class="ajax">Africa</a></li><li><a href="/Asia/" class="ajax">Asia</a></li><li><a href="/North-America/" class="ajax">North America</a></li><li><a href="/South-America/" class="ajax">South America</a></li><li><a href="/Europe/" class="ajax">Europe</a></li><li><a href="/Oceania/" class="ajax">Oceania</a></li>
+</ul>
+	<div class="footer__socials">
+		<a href="https://www.facebook.com/onlineradiobox/" target="_blank" class="i-fb" title="Online Radio Box on facebook"></a> <a href="https://twitter.com/onlineradiobox/" target="_blank" class="i-tw" title="Online Radio Box's twitter"></a>
+		<a href="https://www.instagram.com/_online_radio_box_/" target="social" class="i-inst" title="Online Radio Box's Instagram"></a>
+	</div>
+</div>
+
+
+<!--/footer__section-->
+</section>
+
+<section class="footer__info">
+	<span class="footer__info__copyright" role="contentinfo">&copy;&nbsp;Online Radio Box, 2015-2026.<br/>
+			Created by <a href="https://final-level.com/" target="_blank">Final Level</a>
+	</span>
+	<ul class="footer__info__links" role="complementary">
+		<li><a href="/terms" class="ajax">Terms</a></li>
+		
+			<li><a href="/privacy" class="ajax">Privacy</a></li>
+		
+		
+			<li role="menuitem"><a href="#" onclick="window.__tcfapi('displayConsentUi', 2, function() {} ); return false">Cookies management</a></li>
+			
+		<li><a href="/feedback" class="ajax">Feedback</a></li>
+		<li><a href="/widgets/" class="ajax">Widgets</a></li>
+		<li><a href="/office/" class="ajax">For radio stations</a></li>
+	</ul>
+<!--/footer__info-->
+</section>
+
+</footer>
+
+<div class="modal fade _login" id="popup_auth" tabindex="-1" aria-labelledby="myModalLabel_0" aria-hidden="true" role="dialog">
+	<div class="modal__dialog">
+		<div class="modal__content">
+			<span class="modal__i-close" data-dismiss="modal" aria-label="Close" aria-hidden="true">×</span>
+			<h3 class="modal__heading" id="myModalLabel_0">Authorization</h3>
+			<p>Authorization is only required to store your personal settings</p>
+			<div class="login__agreement">
+				<input type="checkbox" id="user-agree"> <label for="user-agree">I have read and agree with the</label> <a href="/terms" target="policy">Terms</a> & <a href="/privacy" target="policy">Privacy</a>
+			</div>
+			<p>Login with</p>
+			<p class="login__social-buttons"><a href="#" class="b-fb socialLoginPopup disabled" haspopup="false" network="fb" title="Facebook"></a><a href="#" class="b-google socialLoginPopup disabled" haspopup="false" network="google" title="Google"></a><a href="#" class="b-yahoo socialLoginPopup disabled" haspopup="false" network="yahoo" title="Yahoo"></a><a href="#" class="b-apple socialLoginPopup disabled" haspopup="false" network="apple" title="Apple"></a><a href="#" class="b-telegram socialLoginPopup disabled" haspopup="true" network="telegram" title="Telegram"></a>
+</p>
+			<p>
+				<small class="link collapsed" data-toggle="collapse" data-target="#auth_options" aria-expanded="false">Show more authorization ways</small>
+			</p>
+			<div class="panel">
+				<div class="login__social-buttons collapse" id="auth_options" aria-expanded="false">
+<a href="#" class="b-vk socialLoginPopup disabled" network="vk" title="ВКонтакте"></a><a href="#" class="b-mailru socialLoginPopup disabled" network="mailru" title="Мейл.ру"></a>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+<button id="set_radio_button" style="display: none;" played="0" radioHasProgram="true" class="b-play station_play" aria-label="Listen live" title="Listen to radio" stream="https://webradiostream.eu:8240/stream" streamType="mp3" radioId="re.reunionmix" radioImg="//cdn.onlineradiobox.com/img/l/3/88273.v16.png" radioName="Radio Reunion Mix"></button>
+
+<div class="modal fade _disconnect" tabindex="-1" aria-labelledby="pDisconnect" id="popup_no_internet" aria-hidden="true" role="dialog">
+	<div class="modal__dialog">
+		<div class="modal__content">
+			<span class="modal__i-close" data-dismiss="modal" aria-label="Close" aria-hidden="true">×</span>
+			<div class="_loading"></div>
+			<span id="pDisconnect">Server connection lost</span>
+		</div>
+	</div>
+</div>
+<div class="modal fade _loading" id="loading" tabindex="-1" aria-hidden="true" role="progressbar"></div>
+<div class="modal fade _disabled" id="popup_disabled" tabindex="-1" aria-labelledby="stopped_station_popup" aria-hidden="true" role="dialog">
+	<div class="modal__dialog">
+		<div class="modal__content">
+			<span class="modal__i-close" data-dismiss="modal" aria-label="Close" aria-hidden="true">×</span>
+			<h3 class="modal__heading" id="stopped_station_popup">Unfortunately, the station stopped broadcasting</h3>
+			<p>Perhaps, this is a temporary station problem.</p>
+			You can leave your e-mail and we will let you know when the broadcast of the station will be online again:
+			<form>
+				<input type="email" placeholder="email" /> <input type="submit" class="button" value="subscribe" id="disabled_subscribe" />
+			</form>
+			Or listen to the other <a href="/re/" class="ajax" id="alternative-stations-link">Reunion stations</a>
+		</div>
+	</div>
+</div>
+<script>
+window.trackServer="https://scraper2.onlineradiobox.com/";
+window.currentCountry="re";
+</script>
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="//cdn.onlineradiobox.com/js/bootstrap.js"></script>
+<script type="text/javascript" src="//cdn.onlineradiobox.com/js/videojs-8.21.1.min.8a5f0305.js"></script>
+<script src="//cdn.onlineradiobox.com/js/radio.min.ef265f83.js"></script>
+
+	<script>
+		(function() {
+			function getXHR() {
+				if (navigator.appName == "Microsoft Internet Explorer"){
+					return new ActiveXObject("Microsoft.XMLHTTP");
+				} else {
+					return new XMLHttpRequest();
+				}
+			}
+
+			function getAuth() {
+				var xhr = getXHR();
+				xhr.open('POST', 'https://oauth.telegram.org/auth/get?bot_id=5527323299&lang=en-us');
+				xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+				xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+				xhr.onreadystatechange = function() {
+					if (xhr.readyState == 4) {
+						if (typeof xhr.responseBody == 'undefined' && xhr.responseText) {
+							try {
+								var result = JSON.parse(xhr.responseText);
+							} catch(e) {
+								var result = {};
+							}
+							if (!result.user) {
+								console.log("Failed to get user auth data");
+								return;
+							}
+							var authXhr = getXHR();
+							var params = new URLSearchParams(result.user);
+							authXhr.open("GET", "https://onlineradiobox.com/social/auth/telegram/?" + params.toString());
+							authXhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+							authXhr.onreadystatechange = function() {
+								if (authXhr.readyState == 4 && authXhr.status == 200) {
+									window.location.reload();
+									return;
+								}
+							};
+							authXhr.onerror = function() {
+								console.log("Failed to send user auth data");
+							};
+							authXhr.withCredentials = true;
+							authXhr.send();
+						}
+					}
+				};
+				xhr.onerror = function() {
+					console.log("Tg auth failed");
+				};
+				xhr.withCredentials = true;
+				xhr.send();
+			};
+
+			document.addEventListener('DOMContentLoaded', function() {
+				document.getElementsByClassName("b-telegram")[0].addEventListener("click", function(event) {
+					event.preventDefault();
+					if (this.classList.contains('disabled')) {
+						return;
+					}
+
+					var popup = window.open("https://oauth.telegram.org/auth/?bot_id=5527323299&embed=1&origin=https%3A%2F%2Fonlineradiobox.com", 'telegram_oauth_bot5527323299', 'width=550,height=470,left=445,top=240,status=0,location=0,menubar=0,toolbar=0');
+					popup.focus();
+
+					var timer = setInterval(function() {
+						if (popup.closed) {
+							clearInterval(timer);
+							getAuth();
+						}
+					}, 100);
+
+					return false;
+				});
+			}, false);
+		})();
+	</script>
+	
+
+<script>
+$(function() {
+	console.log("Load css")
+	$('head').append( $('<link rel="stylesheet" type="text/css" />').attr('href', '//cdn.onlineradiobox.com/css/icons.min.7d4caca3.css') );
+})
+</script>
+</body>
+</html>
